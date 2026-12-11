@@ -319,6 +319,8 @@ SITE_JS = r"""(function(){
 
 def vhash(s): return hashlib.md5(s.encode()).hexdigest()[:8]
 V_BASE, V_CAT, V_JS = vhash(BASE_CSS), vhash(CATALOG_CSS), vhash(SITE_JS)
+import hashlib as _h
+V_LOGO = _h.md5(open(ROOT + "assets/brand/logo.svg", "rb").read() + open(ROOT + "assets/brand/logo-white.svg", "rb").read() + open(ROOT + "favicon.svg", "rb").read()).hexdigest()[:8]
 
 # ───────────────────────────── helpers ─────────────────────────────
 TR = dict(zip("абвгдежзийклмнопрстуфхцчшщъьюя",
@@ -468,7 +470,7 @@ def header_html(active, pre):
   <div class="topbar-group"><div class="topbar-item hide-sm">{CLOCK}<span>Пон–Пет: 08:00–17:30 &nbsp;·&nbsp; Съб: 08:00–13:00</span></div></div>
 </div></div>
 <header id="header"><div class="header-inner">
-  <a href="{pre}index.html" class="logo" aria-label="Босстор — начална страница"><img src="{pre}assets/brand/logo.svg" alt="Босстор — строителни материали" width="175" height="54"/></a>
+  <a href="{pre}index.html" class="logo" aria-label="Босстор — начална страница"><img src="{pre}assets/brand/logo.svg?v={V_LOGO}" alt="Босстор — строителни материали" width="175" height="54"/></a>
   <button class="menu-toggle" type="button" aria-label="Меню" aria-expanded="false" aria-controls="main-nav">{BARS}</button>
   <nav class="main-nav" id="main-nav" aria-label="Основна навигация">
 {nav_html(active, pre)}
@@ -485,7 +487,7 @@ def footer_html(pre):
 </div></div>
 <footer>
   <div class="footer-top">
-    <div><img class="foot-logo" src="{pre}assets/brand/logo-white.svg" alt="Босстор" width="156" height="48" loading="lazy"/><div class="foot-tagline">Строителни материали в Пловдив. Доставка до обект в Пловдив и околността.</div></div>
+    <div><img class="foot-logo" src="{pre}assets/brand/logo-white.svg?v={V_LOGO}" alt="Босстор" width="156" height="48" loading="lazy"/><div class="foot-tagline">Строителни материали в Пловдив. Доставка до обект в Пловдив и околността.</div></div>
     <div><div class="foot-heading">Категории</div><div class="foot-links">
       <a href="{pre}grub-stroej.html">Груб строеж</a><a href="{pre}pokrivni.html">Покривни</a><a href="{pre}izolacii.html">Изолации</a>
       <a href="{pre}himiya.html">Строителна химия</a><a href="{pre}suho.html">Сухо строителство</a><a href="{pre}gradina.html">Градина</a></div></div>
@@ -517,7 +519,7 @@ def head_html(title, desc, pre, canon, og_image=None, jsonld=None, extra_css=Tru
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(desc)}"/>
 <link rel="canonical" href="{SITE}/{canon}"/>
-<link rel="icon" href="{pre}favicon.svg" type="image/svg+xml"/><link rel="icon" href="{pre}favicon.ico" sizes="48x48"/><link rel="apple-touch-icon" href="{pre}apple-touch-icon.png"/><meta name="theme-color" content="#C8181E"/>
+<link rel="icon" href="{pre}favicon.svg?v={V_LOGO}" type="image/svg+xml"/><link rel="icon" href="{pre}favicon.ico?v={V_LOGO}" sizes="48x48"/><link rel="apple-touch-icon" href="{pre}apple-touch-icon.png?v={V_LOGO}"/><meta name="theme-color" content="#C8181E"/>
 <meta property="og:type" content="website"/><meta property="og:locale" content="bg_BG"/><meta property="og:site_name" content="Босстор"/>
 <meta property="og:title" content="{esc(title)}"/><meta property="og:description" content="{esc(desc)}"/><meta property="og:url" content="{SITE}/{canon}"/>{ogi}
 <link rel="preload" href="{pre}assets/fonts/inter-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin/>
@@ -722,6 +724,7 @@ def sync_index_assets():
     s = open(f, encoding="utf-8").read()
     n = re.sub(r"assets/base\.css\?v=[0-9a-f]+", f"assets/base.css?v={V_BASE}", s)
     n = re.sub(r"assets/site\.js\?v=[0-9a-f]+", f"assets/site.js?v={V_JS}", n)
+    n = re.sub(r"(assets/brand/logo(?:-white)?\.svg|favicon\.svg|favicon\.ico|apple-touch-icon\.png)(?:\?v=[0-9a-f]+)?(?=[\"\s])", lambda m: m.group(1) + f"?v={V_LOGO}", n)
     if n != s: open(f, "w", encoding="utf-8").write(n)
 
 def sync_index_footer():
