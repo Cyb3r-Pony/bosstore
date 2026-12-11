@@ -55,6 +55,10 @@ img{max-width:100%;display:block;height:auto}
 .logo-tagline{font-size:.5rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--grey-mid);margin-top:3px}
 .menu-toggle{display:none;width:44px;height:44px;border:1px solid var(--border);border-radius:var(--radius);background:#fff;color:var(--dark);cursor:pointer;align-items:center;justify-content:center;margin-left:auto}
 .main-nav{display:flex;align-items:center;gap:0}
+.lang-switch{display:inline-flex;align-items:center;gap:6px;height:38px;padding:0 12px;border:1px solid var(--border);border-radius:var(--radius);background:#fff;color:var(--dark-3);font-size:.8rem;font-weight:700;letter-spacing:.04em;flex-shrink:0;transition:border-color var(--ease),color var(--ease),background var(--ease)}
+.lang-switch:hover{border-color:var(--red);color:var(--red);background:#fdf1f1}
+.lang-switch svg{opacity:.75}
+@media(min-width:1201px){.lang-switch{order:3;margin-left:14px}}
 .nav-search{position:relative}
 @media(min-width:1201px){.main-nav{flex:1;justify-content:center;position:relative;padding-right:186px}.nav-call{position:absolute;right:0;margin-left:0}.nav-search{position:absolute;right:131px;z-index:2;top:50%;transform:translateY(-50%)}}
 @media(min-width:1201px) and (max-width:1279px){.nav-link{padding:8px 10px}}
@@ -139,6 +143,8 @@ footer{background:var(--dark);color:rgba(255,255,255,.6)}
  .dropdown-mega{padding:2px 0 2px 14px}
  .dropdown-mega a:hover{padding-left:0}
  .nav-call{margin:16px 0 0;justify-content:center;padding:13px 18px}
+ .lang-switch{margin-left:auto;height:40px;padding:0 11px}
+ .menu-toggle{margin-left:10px}
  .nav-search{order:-1;margin:10px 0 4px}
  .nav-search input,.nav-search input:focus,.nav-search input:not(:placeholder-shown){width:100%;height:44px;font-size:1rem;cursor:text}
  .search-results{position:static;width:100%;max-width:none;margin-top:6px;box-shadow:none}
@@ -257,13 +263,13 @@ CATALOG_CSS += r"""
 """
 SITE_JS = r"""(function(){
  var sf=document.querySelector('.nav-search');
- if(sf){var inp=sf.querySelector('input'),box=sf.querySelector('.search-results'),root=sf.getAttribute('data-root')||'',data=null,loading=false,sel=-1;
+ if(sf){var inp=sf.querySelector('input'),box=sf.querySelector('.search-results'),root=sf.getAttribute('data-root')||'',EN=document.documentElement.lang==='en',data=null,loading=false,sel=-1;
   function norm(s){return (s||'').toLowerCase()}
-  function load(cb){if(data)return cb();if(loading)return;loading=true;var s=document.createElement('script');s.src=root+'assets/search.js';s.onload=function(){data=window.BOSS_SEARCH||[];cb()};s.onerror=function(){data=[];cb()};document.head.appendChild(s)}
+  function load(cb){if(data)return cb();if(loading)return;loading=true;var s=document.createElement('script');s.src=(sf.getAttribute('data-assets')||root)+'assets/'+(EN?'search-en.js':'search.js');s.onload=function(){data=window.BOSS_SEARCH||[];cb()};s.onerror=function(){data=[];cb()};document.head.appendChild(s)}
   function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
   function render(){var q=norm(inp.value).trim();sel=-1;if(q.length<2){box.hidden=true;box.innerHTML='';return}
-   var tk=q.split(/\s+/),res=[];for(var i=0;i<data.length&&res.length<8;i++){var d=data[i],h=norm(d[0]+' '+d[1]+' '+d[2]);if(tk.every(function(w){return h.indexOf(w)>-1}))res.push(d)}
-   box.innerHTML=res.length?res.map(function(d){return '<a href="'+root+d[3]+'">'+esc(d[0])+(d[1]?'<small>'+esc(d[1])+'</small>':'')+'</a>'}).join(''):'<div class="search-empty">Няма намерени продукти.</div>';box.hidden=false}
+   var tk=q.split(/\s+/),res=[];for(var i=0;i<data.length&&res.length<8;i++){var d=data[i],h=norm(d[0]+' '+d[1]+' '+d[2]+' '+(d[4]||''));if(tk.every(function(w){return h.indexOf(w)>-1}))res.push(d)}
+   box.innerHTML=res.length?res.map(function(d){return '<a href="'+root+d[3]+'">'+esc(d[0])+(d[1]?'<small>'+esc(d[1])+'</small>':'')+'</a>'}).join(''):'<div class="search-empty">'+(EN?'No products found.':'Няма намерени продукти.')+'</div>';box.hidden=false}
   inp.addEventListener('input',function(){load(render)});
   inp.addEventListener('focus',function(){if(inp.value.length>1)load(render);else load(function(){})});
   inp.addEventListener('keydown',function(e){var a=box.querySelectorAll('a');
@@ -461,7 +467,7 @@ def nav_html(active, pre=""):
     cur = ' aria-current="page"' if active == "Информация" else ""
     out.append(f'<div class="nav-item"><a href="{pre}index.html#locations" class="nav-link{act}"{cur}>Информация{CHEV}</a><div class="dropdown">'
                f'<a href="{pre}index.html#locations">Обекти &amp; контакти</a><a href="{pre}dostavka.html">Доставка</a><a href="{pre}poveritelnost.html">Политика за поверителност</a></div></div>')
-    out.append(f'<form class="nav-search" role="search" data-root="{pre}" onsubmit="return false"><label><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg><input type="search" placeholder=" " autocomplete="off" aria-label="Търсене на продукт"/></label><div class="search-results" hidden></div></form>')
+    out.append(f'<form class="nav-search" role="search" data-root="{pre}" data-assets="{pre}" onsubmit="return false"><label><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg><input type="search" placeholder=" " autocomplete="off" aria-label="Търсене на продукт"/></label><div class="search-results" hidden></div></form>')
     out.append(f'<a href="tel:+359884556690" class="nav-call">{PHONE}Обади се</a>')
     return "\n".join(out)
 
@@ -477,6 +483,7 @@ def header_html(active, pre):
 </div></div>
 <header id="header"><div class="header-inner">
   <a href="{pre}index.html" class="logo" aria-label="Босстор — начална страница"><img src="{pre}assets/brand/logo.svg?v={V_LOGO}" alt="Босстор — строителни материали" width="175" height="54"/></a>
+  <a class="lang-switch" href="#" hreflang="en" lang="en" title="English" aria-label="English version"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg><span>EN</span></a>
   <button class="menu-toggle" type="button" aria-label="Меню" aria-expanded="false" aria-controls="main-nav">{BARS}</button>
   <nav class="main-nav" id="main-nav" aria-label="Основна навигация">
 {nav_html(active, pre)}
@@ -603,6 +610,12 @@ def clean(html_in, pid=None):
             im.attrs = a
         else: im.decompose()
     for t in s.find_all(["script", "style", "iframe", "svg", "video", "audio", "object", "form", "input", "button"]): t.decompose()
+    # scraped-page leftovers: some live descriptions contain the old site's inline JS and footer as text — cut from the first such node on
+    _nodes = [n for n in s.find_all(string=True)]
+    for _i, _n in enumerate(_nodes):
+        if "$('#button-cart')" in _n or ("<script" in _n and "function" in _n):
+            for _m in _nodes[_i:]: _m.extract()
+            break
     for t in s.find_all(["h1", "h2", "h5", "h6"]): t.name = "h3"
     for t in list(s.find_all(True)):
         if t.name in UNWRAP: t.unwrap()
@@ -612,6 +625,8 @@ def clean(html_in, pid=None):
             t.attrs = {a: v for a, v in t.attrs.items() if (t.name in ("td", "th") and a in ("colspan", "rowspan")) or (t.name == "img")}
     for t in s.find_all(["p", "li", "h3", "h4", "strong", "b", "em", "i", "u"]):
         if not t.get_text(strip=True).replace("\xa0", "") and not t.find(["table", "ul", "ol", "img"]): t.decompose()
+    for t in s.find_all(["ul", "ol"]):
+        if not t.get_text(strip=True) and not t.find(["table", "img"]): t.decompose()
     for t in s.find_all("table"):
         t.wrap(s.new_tag("div", attrs={"class": "table-wrap"}))
     out = re.sub(r"(<br\s*/?>\s*){2,}", "<br/>", str(s)).replace("\xa0", " ")
@@ -680,9 +695,13 @@ def sync_index_nav():
 
 def write_sitemap():
     urls = [("", "1.0")] + [(d["file"], "0.8") for d in PAGES.values()] + [("dostavka.html", "0.4"), ("poveritelnost.html", "0.3")] + [(p["_file"], "0.6") for p in P]
-    x = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
+    x = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">']
     for u, pr in urls:
-        x.append(f"<url><loc>{SITE}/{u}</loc><lastmod>{TODAY}</lastmod><priority>{pr}</priority></url>")
+        bgu, enu = f"{SITE}/{u}", f"{SITE}/en/{u}"
+        alt = (f'<xhtml:link rel="alternate" hreflang="bg" href="{bgu}"/><xhtml:link rel="alternate" hreflang="en" href="{enu}"/>'
+               f'<xhtml:link rel="alternate" hreflang="x-default" href="{bgu}"/>')
+        for loc in (bgu, enu):
+            x.append(f"<url><loc>{loc}</loc><lastmod>{TODAY}</lastmod><priority>{pr}</priority>{alt}</url>")
     x.append("</urlset>")
     open(ROOT + "sitemap.xml", "w", encoding="utf-8").write("\n".join(x) + "\n")
     open(ROOT + "robots.txt", "w", encoding="utf-8").write(f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n")
@@ -714,7 +733,7 @@ def build_legal():
 <h2>4. Бисквитки и външни услуги</h2>
 <p>Сайтът не използва собствени бисквитки, анализ на посещаемостта или реклама. Шрифтовете се зареждат от нашия сървър. Страница „Начало“ съдържа вградени карти от Google Maps (по-долу на страницата). При зареждането им Google получава вашия IP адрес и може да постави бисквитки (<a href="https://policies.google.com/privacy" rel="noopener">политика на Google</a>).</p>
 <h2>5. Получатели</h2>
-<p>Не продаваме данни и не ги използваме за маркетинг. Те могат да бъдат достъпни за доставчика на хостинг на сайта и за публични органи, когато закон го изисква. Не предаваме данни извън ЕС/ЕИП, освен при зареждане на Google Maps по ваше желание.</p>
+<p>Не продаваме данни и не ги използваме за маркетинг. Те могат да бъдат достъпни за доставчика на хостинг на сайта и за публични органи, когато закон го изисква. Не предаваме данни извън ЕС/ЕИП, освен при зареждане на вградените карти на Google Maps.</p>
 <h2>6. Вашите права</h2>
 <p>Имате право на достъп, коригиране, изтриване, ограничаване на обработването, преносимост и възражение (чл. 15–21 GDPR). Пишете ни на {mail} или на адреса по-горе; отговаряме в срок до един месец. Имате право на жалба до Комисията за защита на личните данни: гр. София 1592, бул. „Проф. Цветан Лазаров“ № 2, <a href="https://www.cpdp.bg" rel="noopener">www.cpdp.bg</a>.</p>"""
     delivery = f"""
@@ -745,7 +764,7 @@ def main():
     open(ROOT + "assets/base.css", "w", encoding="utf-8").write(BASE_CSS.strip() + "\n")
     open(ROOT + "assets/catalog.css", "w", encoding="utf-8").write(CATALOG_CSS.strip() + "\n")
     open(ROOT + "assets/site.js", "w", encoding="utf-8").write(SITE_JS)
-    open(ROOT+"assets/search.js","w",encoding="utf-8").write("window.BOSS_SEARCH="+json.dumps([[p["name"],p.get("mfr") or "",(p.get("code") or "")+" "+" ".join(c for c in (p.get("bc") or [])[:-1]),p["_file"]] for p in P],ensure_ascii=False,separators=(",",":"))+";")
+    open(ROOT+"assets/search.js","w",encoding="utf-8").write("window.BOSS_SEARCH="+json.dumps([[p["name"],p.get("mfr") or "",p.get("code") or "",p["_file"],"|".join((p.get("bc") or [])[:-1])] for p in P],ensure_ascii=False,separators=(",",":"))+";")
     prep_images(); prep_desc_images()
     counts = {k: build_catalog(k) for k in PAGES}
     for k, secs in tree.items():
@@ -753,6 +772,10 @@ def main():
             for items in g.values():
                 for p in items: build_product(p, items)
     build_legal(); sync_index_nav(); sync_index_footer(); sync_index_assets(); write_sitemap()
+    import i18n
+    tr = i18n.build_all()
+    i18n.write_search_en(tr)
+    if tr.missing: print("EN: untranslated units:", len(tr.missing), "(run: python3 _tools/i18n.py)")
     print("catalog pages:", counts); print("product pages:", len(P))
 
 if __name__ == "__main__":

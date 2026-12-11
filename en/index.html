@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Bosstore – Building Materials | Plovdiv</title>
+<meta content="Catalog of Bosstore's building materials — blocks and bricks, insulation, plasters, adhesives, pavers and more. Plovdiv, two locations." name="description"/>
+<link href="https://bosstore.bg/en/" rel="canonical"/><link href="https://bosstore.bg/" hreflang="bg" rel="alternate"/><link href="https://bosstore.bg/en/" hreflang="en" rel="alternate"/><link href="https://bosstore.bg/" hreflang="x-default" rel="alternate"/>
+<link href="../favicon.svg?v=2be259f6" rel="icon" type="image/svg+xml"/><link href="../favicon.ico?v=2be259f6" rel="icon" sizes="48x48"/><link href="../apple-touch-icon.png?v=2be259f6" rel="apple-touch-icon"/><meta content="#C8181E" name="theme-color"/>
+<meta content="website" property="og:type"/><meta content="en_US" property="og:locale"/><meta content="Bosstore" property="og:site_name"/>
+<meta content="Bosstore – Building Materials | Plovdiv" property="og:title"/><meta content="Catalog of Bosstore's building materials — blocks and bricks, insulation, plasters, adhesives, pavers and more. Plovdiv, two locations." property="og:description"/><meta content="https://bosstore.bg/en/" property="og:url"/>
+<link as="font" crossorigin="" href="../assets/fonts/inter-cyrillic-wght-normal.woff2" rel="preload" type="font/woff2"/>
+<link as="font" crossorigin="" href="../assets/fonts/inter-latin-wght-normal.woff2" rel="preload" type="font/woff2"/>
+<link href="../assets/base.css?v=dad17c5c" rel="stylesheet"/>
+<script defer="" src="../assets/site.js?v=728f056c"></script>
+<style>
+
+    /* ── HERO ─────────────────────────────────────────────── */
+    #hero {
+      position: relative;
+      min-height: min(86vh, 720px);
+      display: flex; flex-direction: column;
+      background: var(--dark);
+      overflow: hidden;
+    }
+    .hero-img {
+      position: absolute; inset: 0;
+      background: linear-gradient(180deg, rgba(16,16,18,.58), rgba(16,16,18,.42) 55%, rgba(16,16,18,.7)), url(../assets/img/hero.webp) center bottom / cover no-repeat;
+      background-color: var(--dark);
+    }
+    @media (max-width: 960px) { .hero-img { background-image: linear-gradient(180deg, rgba(16,16,18,.6), rgba(16,16,18,.5)), url(../assets/img/hero-sm.webp); } }
+    @keyframes rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+    .hero-eyebrow, .hero-title, .hero-desc, .hero-actions { animation: rise .7s cubic-bezier(.2,.7,.2,1) both; }
+    .hero-title { animation-delay: .08s; } .hero-desc { animation-delay: .18s; } .hero-actions { animation-delay: .28s; }
+    .hero-body {
+      flex: 1;
+      position: relative; z-index: 2;
+      display: flex; align-items: center; justify-content: center;
+      padding: 80px 28px 64px;
+      text-align: center;
+    }
+    .hero-inner { max-width: 780px; }
+    .hero-eyebrow {
+      display: inline-block;
+      font-size: .72rem; font-weight: 700; letter-spacing: .15em;
+      text-transform: uppercase; color: rgba(255,255,255,.45);
+      margin-bottom: 22px;
+    }
+    .hero-title {
+      font-size: clamp(2.2rem, 5.5vw, 3.8rem);
+      font-weight: 800; line-height: 1.1; letter-spacing: -.03em;
+      color: #fff; margin-bottom: 20px;
+    }
+    .hero-title em { font-style: normal; color: #e8292f; }
+    .hero-desc {
+      font-size: clamp(.95rem, 1.5vw, 1.05rem);
+      color: rgba(255,255,255,.55);
+      max-width: 560px; margin: 0 auto 36px; line-height: 1.75;
+    }
+    .hero-actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 13px 26px; border-radius: var(--radius);
+      font-size: .9rem; font-weight: 700;
+      transition: background var(--ease), box-shadow var(--ease), color var(--ease);
+      cursor: pointer; border: none;
+    }
+    .btn-red    { background: var(--red); color: #fff; }
+    .btn-red:hover { background: var(--red-dark); box-shadow: 0 4px 18px rgba(200,24,30,.3); }
+    .btn-ghost  { background: transparent; color: #fff; border: 1.5px solid rgba(255,255,255,.35); }
+    .btn-ghost:hover { border-color: rgba(255,255,255,.7); background: rgba(255,255,255,.06); }
+
+    /* Stats strip — below hero, not inside it */
+    .stats-strip { background: linear-gradient(135deg, #C8181E 0%, #a31217 100%); position: relative; }
+    .stats-strip-inner {
+      max-width: 1280px; margin: 0 auto;
+      padding: 0 28px;
+      display: grid; grid-template-columns: repeat(4, 1fr);
+    }
+    .stat-item {
+      padding: 30px 20px; text-align: center;
+      border-right: 1px solid rgba(255,255,255,.18);
+      transition: background .25s, transform .25s;
+    }
+    .stat-item:hover { background: rgba(255,255,255,.1); transform: translateY(-2px); }
+    .stat-item:last-child { border-right: none; }
+    .stat-num  { display: block; font-size: 2.2rem; font-variant-numeric: tabular-nums; font-weight: 800; color: #fff; line-height: 1; }
+    .stat-lbl  { display: block; font-size: .72rem; font-weight: 500; letter-spacing: .06em; text-transform: uppercase; color: rgba(255,255,255,.85); margin-top: 7px; }
+
+    /* ── SECTIONS COMMON ─────────────────────────────────── */
+    .section { padding: 80px 28px; }
+    .container { max-width: 1280px; margin: 0 auto; }
+    .section-hd { margin-bottom: 48px; }
+    .section-tag {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: .68rem; font-weight: 700; letter-spacing: .14em;
+      text-transform: uppercase; color: var(--red); margin-bottom: 10px;
+    }
+    .section-tag::before { content: ''; width: 20px; height: 2px; background: var(--red); }
+    .section-title { font-size: clamp(1.6rem, 2.8vw, 2.2rem); font-weight: 800; letter-spacing: -.025em; color: var(--dark); line-height: 1.2; }
+    .section-desc  { margin-top: 10px; font-size: .94rem; color: var(--grey-mid); max-width: 540px; line-height: 1.7; }
+
+    /* ── CATEGORIES ──────────────────────────────────────── */
+    #categories { background: var(--grey-light); }
+    .cat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .cat-card {
+      display: flex; flex-direction: column; background: #fff;
+      border: 1px solid var(--border); border-radius: var(--radius-lg); overflow: hidden;
+      transition: box-shadow var(--ease), transform var(--ease), border-color var(--ease);
+    }
+    .cat-card:hover { box-shadow: var(--shadow-md); transform: translateY(-3px); border-color: transparent; }
+    .cat-media { aspect-ratio: 16/10; background: #fff; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: center; overflow: hidden; }
+    .cat-media img { width: 100%; height: 100%; object-fit: contain; padding: 14px; }
+    .cat-media.empty { background: var(--grey-light); color: #b5b5b5; }
+    .cat-body { position: relative; padding: 18px 64px 20px 20px; }
+    .cat-label { font-size: 1.1rem; font-weight: 700; color: var(--dark); line-height: 1.25; margin-bottom: 2px; }
+    .cat-count { font-size: .78rem; font-weight: 700; color: var(--red); margin-bottom: 6px; }
+    .cat-sub { font-size: .8rem; color: var(--grey-mid); line-height: 1.5; }
+    .cat-arrow { position: absolute; top: 18px; right: 18px; width: 32px; height: 32px; border-radius: 50%; background: var(--red); color: #fff; display: flex; align-items: center; justify-content: center; }
+
+    /* ── POPULAR SUBCATEGORIES ───────────────────────────── */
+    #popular { background: #fff; }
+    .popular-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px;
+    }
+    .pop-card {
+      display: block;
+      border: 1px solid var(--border); border-radius: var(--radius-lg);
+      padding: 20px 18px;
+      transition: border-color var(--ease), box-shadow var(--ease);
+    }
+    .pop-card:hover { border-color: var(--red); box-shadow: 0 2px 12px rgba(200,24,30,.08); }
+    .pop-cat  { font-size: .68rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--red); margin-bottom: 7px; }
+    .pop-name { font-size: .92rem; font-weight: 700; color: var(--dark); margin-bottom: 6px; line-height: 1.35; }
+    .pop-list { font-size: .78rem; color: var(--grey-mid); line-height: 1.6; }
+
+    /* ── WHY ─────────────────────────────────────────────── */
+    #why { background: var(--dark-2); }
+    .why-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+    .why-card {
+      padding: 28px 22px;
+      border: 1px solid rgba(255,255,255,.07);
+      border-radius: var(--radius-lg);
+      transition: border-color var(--ease), background var(--ease);
+    }
+    .why-card:hover { border-color: rgba(200,24,30,.35); background: rgba(200,24,30,.05); }
+    .why-icon {
+      width: 46px; height: 46px; border-radius: 10px;
+      background: var(--red);
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 18px;
+    }
+    .why-title { font-size: .97rem; font-weight: 700; color: #fff; margin-bottom: 8px; }
+    .why-desc  { font-size: .83rem; color: rgba(255,255,255,.45); line-height: 1.7; }
+
+    /* ── BRANDS ──────────────────────────────────────────── */
+    #brands { background: #fff; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .brands-marquee { overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+    .brands-track { display: flex; gap: 16px; width: max-content; animation: brands-move 40s linear infinite; }
+    .brands-marquee:hover .brands-track { animation-play-state: paused; }
+    @keyframes brands-move { from { transform: translateX(-50%); } to { transform: translateX(0); } }
+    @media (prefers-reduced-motion: reduce) { .brands-marquee { overflow-x: auto; -webkit-mask-image: none; mask-image: none; } }
+    .brand-card {
+      flex: 0 0 auto; width: 190px;
+      border: 1px solid var(--border); border-radius: var(--radius-lg); background: #fff;
+      padding: 18px 14px; min-height: 96px;
+      display: flex; align-items: center; justify-content: center;
+      transition: border-color var(--ease), transform var(--ease), box-shadow var(--ease);
+    }
+    .brand-card:hover { border-color: var(--red); transform: translateY(-3px); box-shadow: 0 6px 18px rgba(0,0,0,.08); }
+    .brand-card img { max-height: 52px; max-width: 100%; object-fit: contain; }
+    .brand-name { font-size: 1.15rem; font-weight: 800; letter-spacing: -.01em; color: var(--dark-3); text-align: center; }
+
+    /* ── LOCATIONS ───────────────────────────────────────── */
+    #locations { background: var(--grey-light); }
+    .locations-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+    .loc-card {
+      background: #fff; border-radius: var(--radius-lg);
+      border: 1px solid var(--border); overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+    .loc-map { height: 240px; background: #ddd; }
+    .loc-link { display:inline-block; margin-top:14px; font-weight:700; font-size:.88rem; color:var(--red); }
+    .loc-link:hover { text-decoration:underline; }
+    .loc-map iframe { width: 100%; height: 100%; border: none; display: block; }
+    .loc-body { padding: 26px; }
+    .loc-badge {
+      display: inline-flex; align-items: center; gap: 5px;
+      background: #fdf1f1; color: var(--red);
+      font-size: .67rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase;
+      padding: 3px 10px; border-radius: 100px; margin-bottom: 12px;
+    }
+    .loc-name    { font-size: 1.05rem; font-weight: 700; color: var(--dark); margin-bottom: 8px; }
+    .loc-address { display: flex; gap: 7px; font-size: .86rem; color: var(--grey-dark); margin-bottom: 18px; line-height: 1.5; }
+    .loc-address svg { flex-shrink: 0; margin-top: 2px; color: var(--red); }
+    .loc-hours { border-top: 1px solid var(--border); padding-top: 14px; }
+    .loc-row { display: flex; justify-content: space-between; font-size: .83rem; padding: 3px 0; }
+    .loc-day  { color: var(--grey-mid); }
+    .loc-time { font-weight: 600; color: var(--dark); }
+    .loc-time.off { color: var(--grey-mid); font-style: italic; font-weight: 400; }
+
+    /* ── CTA BANNER ──────────────────────────────────────── */
+    #cta { background: var(--red); padding: 20px 28px; }
+    #cta .btn { padding: 9px 20px; font-size: .86rem; }
+    .cta-inner {
+      max-width: 1280px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between; gap: 28px; flex-wrap: wrap;
+    }
+    .cta-title { font-size: clamp(1.1rem, 2vw, 1.3rem); font-weight: 800; color: #fff; margin-bottom: 2px; letter-spacing: -.02em; }
+    .cta-sub   { font-size: .86rem; color: rgba(255,255,255,.72); }
+    .btn-white { background: #fff; color: var(--red); }
+    .btn-white:hover { background: #f0f0f0; box-shadow: 0 4px 16px rgba(0,0,0,.15); }
+
+    /* ── RESPONSIVE ──────────────────────────────────────── */
+    @media (max-width: 1080px) {
+      .cat-grid          { grid-template-columns: repeat(2, 1fr); }
+      .why-grid          { grid-template-columns: repeat(2, 1fr); }
+      .popular-grid      { grid-template-columns: repeat(2, 1fr); }
+      .footer-top        { grid-template-columns: 1fr 1fr; gap: 28px; }
+    }
+    @media (max-width: 768px) {
+      .stats-strip-inner { grid-template-columns: repeat(2, 1fr); }
+      .stat-item:nth-child(2n) { border-right: none; }
+      .stat-item:nth-child(-n+2) { border-bottom: 1px solid rgba(255,255,255,.07); }
+      .locations-grid    { grid-template-columns: 1fr; }
+      .cta-inner         { flex-direction: column; text-align: center; }
+      .footer-top        { grid-template-columns: 1fr; gap: 28px; }
+      .section           { padding: 56px 18px; }
+      .hero-body         { padding: 64px 18px 48px; }
+    }
+    @media (max-width: 540px) {
+      .cat-grid          { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+      .cat-sub           { display: none; }
+      .cat-body          { padding: 12px 14px 14px; }
+      .cat-label         { font-size: .95rem; padding-right: 30px; }
+      .cat-arrow         { top: 12px; right: 10px; width: 26px; height: 26px; }
+      .cat-media img     { padding: 8px; }
+      #hero              { min-height: 0; }
+      .popular-grid      { grid-template-columns: 1fr; }
+      .stats-strip-inner { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<button aria-label="Back to top" id="back-top" type="button"><svg aria-hidden="true" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" viewbox="0 0 24 24" width="16"><polyline points="18 15 12 9 6 15"></polyline></svg></button>
+<div class="topbar"><div class="topbar-inner">
+<div class="topbar-group">
+<div class="topbar-item"><svg aria-hidden="true" fill="none" height="12" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" viewbox="0 0 24 24" width="12"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.4 10.5 19.79 19.79 0 01.34 1.84 2 2 0 012.32 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 7.91a16 16 0 006.16 6.16l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"></path></svg><a class="topbar-phone" href="tel:+359884556690">+359 884 55 6690</a></div>
+<div class="topbar-item hide-sm"><svg aria-hidden="true" fill="none" height="12" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="12"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"></path><circle cx="12" cy="10" r="3"></circle></svg><span>Plovdiv — two locations</span></div>
+</div>
+</div></div>
+<header id="header"><div class="header-inner">
+<a aria-label="Bosstore — home page" class="logo" href="index.html"><img alt="Bosstore — building materials" height="54" src="../assets/brand/logo.svg?v=2be259f6" width="175"/></a>
+<a aria-label="Версия на български" class="lang-switch" href="../" hreflang="bg" lang="bg" title="Български"><svg aria-hidden="true" fill="none" height="15" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="15"><circle cx="12" cy="12" r="10"></circle><line x1="2" x2="22" y1="12" y2="12"></line><path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"></path></svg><span>BG</span></a>
+<button aria-controls="main-nav" aria-expanded="false" aria-label="Menu" class="menu-toggle" type="button"><svg aria-hidden="true" fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-width="2.2" viewbox="0 0 24 24" width="22"><line x1="3" x2="21" y1="6" y2="6"></line><line x1="3" x2="21" y1="12" y2="12"></line><line x1="3" x2="21" y1="18" y2="18"></line></svg></button>
+<nav aria-label="Main navigation" class="main-nav" id="main-nav">
+<div class="nav-item"><a class="nav-link" href="grub-stroej.html">Structural Work<svg aria-hidden="true" class="nav-chevron" fill="none" height="12" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" viewbox="0 0 24 24" width="12"><polyline points="6 9 12 15 18 9"></polyline></svg></a><div class="dropdown dropdown-mega"><div><div class="mega-heading">Walls</div>
+<a href="grub-stroej.html#tuhli">Bricks</a>
+<a href="grub-stroej.html#keramichni-blokove">Ceramic Blocks</a>
+<a href="grub-stroej.html#kominni-tela">Chimney Blocks</a>
+<a href="grub-stroej.html#vinoteka">Wine Cellar</a>
+<a href="grub-stroej.html#shturtsove">Lintels</a>
+<a href="grub-stroej.html#gazobetonni-blokove">Aerated Concrete Blocks</a>
+<div class="mega-heading">Mortar</div>
+<a href="grub-stroej.html#horosan">All products</a></div><div><div class="mega-heading">Cement</div>
+<a href="grub-stroej.html#tsiment">All products</a>
+<div class="mega-heading">Masonry Mortar</div>
+<a href="grub-stroej.html#raztvor-zidariya">All products</a></div></div></div>
+<div class="nav-item"><a class="nav-link" href="pokrivni.html">Roofing<svg aria-hidden="true" class="nav-chevron" fill="none" height="12" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" viewbox="0 0 24 24" width="12"><polyline points="6 9 12 15 18 9"></polyline></svg></a><div class="dropdown dropdown-mega"><div><div class="mega-heading">Roof Tiles</div>
+<a href="pokrivni.html#keramichni">Ceramic</a>
+<a href="pokrivni.html#betonovi">Concrete</a>
+<a href="pokrivni.html#bitumni">Bitumen</a>
+<div class="mega-heading">Accessories</div>
+<a href="pokrivni.html#kapatsi">Caps</a></div><div><div class="mega-heading">Other</div>
+<a href="pokrivni.html#izhodi-za-pokriv">Roof Exits</a>
+<a href="pokrivni.html#pokrivni-platna">Roofing Sheets</a>
+<a href="pokrivni.html#podpokrivno-folio">Roofing Underlay</a></div></div></div>
+<div class="nav-item"><a class="nav-link" href="izolacii.html">Insulation<svg aria-hidden="true" class="nav-chevron" fill="none" height="12" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" viewbox="0 0 24 24" width="12"><polyline points="6 9 12 15 18 9"></polyline></svg></a><div class="dropdown dropdown-mega"><div><div class="mega-heading">Thermal Insulation</div>
+<a href="izolacii.html#vata">Mineral Wool</a>
+<a href="izolacii.html#eps-stiropor">EPS (Styrofoam)</a>
+<a href="izolacii.html#toploizolatsiya-all">Other</a>
+<div class="mega-heading">Waterproofing</div>
+<a href="izolacii.html#hidroizolatsiya">All products</a></div><div><div class="mega-heading">Sound Insulation</div>
+<a href="izolacii.html#shumoizolatsiya">All products</a></div></div></div>
+<div class="nav-item"><a class="nav-link" href="himiya.html">Chemicals<svg aria-hidden="true" class="nav-chevron" fill="none" height="12" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" viewbox="0 0 24 24" width="12"><polyline points="6 9 12 15 18 9"></polyline></svg></a><div class="dropdown dropdown-mega"><div><div class="mega-heading">Gypsum</div>
+<a href="himiya.html#gipsovi-mazilki">Gypsum Plasters</a>
+<a href="himiya.html#gipsovi-lepila">Gypsum Adhesives</a>
+<a href="himiya.html#gipsovi-shpaklovki">Gypsum Skim Coats</a>
+<div class="mega-heading">Cement-Based</div>
+<a href="himiya.html#tsimentovi-lepila">Cement Adhesives</a>
+<a href="himiya.html#tsimentovi-mazilki">Cement Plasters</a>
+<a href="himiya.html#tsimentovi-shpaklovki">Cement Skim Coats</a></div><div><div class="mega-heading">Paints</div>
+<a href="himiya.html#boi">All products</a>
+<div class="mega-heading">Other</div>
+<a href="himiya.html#grundove">Primers</a>
+<a href="himiya.html#fugirashta-smes">Grout</a>
+<a href="himiya.html#samorazlivni-zamazki">Self-Levelling Screeds</a>
+<a href="himiya.html#dekorativni-mazilki">Decorative Plasters</a>
+<a href="himiya.html#polieretanovo-lepilo">Polyurethane Adhesive</a>
+<a href="himiya.html#silikoni">Silicones</a>
+<a href="himiya.html#pyana">Foam</a></div></div></div>
+<div class="nav-item"><a class="nav-link" href="suho.html">Drywall<svg aria-hidden="true" class="nav-chevron" fill="none" height="12" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" viewbox="0 0 24 24" width="12"><polyline points="6 9 12 15 18 9"></polyline></svg></a></div>
+<div class="nav-item"><a class="nav-link" href="gradina.html">Garden<svg aria-hidden="true" class="nav-chevron" fill="none" height="12" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" viewbox="0 0 24 24" width="12"><polyline points="6 9 12 15 18 9"></polyline></svg></a><div class="dropdown dropdown-mega"><div><div class="mega-heading">Paving</div>
+<a href="gradina.html#nastilki">All products</a>
+<div class="mega-heading">Slabs</div>
+<a href="gradina.html#plochi">All products</a>
+<div class="mega-heading">Kerbs</div>
+<a href="gradina.html#bordyuri">All products</a></div><div><div class="mega-heading">Fencing</div>
+<a href="gradina.html#ograda">All products</a>
+<div class="mega-heading">Steps</div>
+<a href="gradina.html#stapala">All products</a>
+<div class="mega-heading">Other</div>
+<a href="gradina.html#drugi">All products</a></div></div></div>
+<div class="nav-item"><a class="nav-link" href="index.html#locations">Information<svg aria-hidden="true" class="nav-chevron" fill="none" height="12" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" viewbox="0 0 24 24" width="12"><polyline points="6 9 12 15 18 9"></polyline></svg></a><div class="dropdown"><a href="index.html#locations">Locations &amp; Contacts</a><a href="dostavka.html">Delivery</a><a href="poveritelnost.html">Privacy Policy</a></div></div>
+<form class="nav-search" data-assets="../" data-lang="en" data-root="" onsubmit="return false" role="search"><label><svg aria-hidden="true" fill="none" height="15" stroke="currentColor" stroke-linecap="round" stroke-width="2.4" viewbox="0 0 24 24" width="15"><circle cx="11" cy="11" r="7"></circle><line x1="21" x2="16.5" y1="21" y2="16.5"></line></svg><input aria-label="Search products" autocomplete="off" placeholder=" " type="search"/></label><div class="search-results" hidden=""></div></form>
+<a class="nav-call" href="tel:+359884556690"><svg aria-hidden="true" fill="none" height="14" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" viewbox="0 0 24 24" width="14"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.4 10.5 19.79 19.79 0 01.34 1.84 2 2 0 012.32 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 7.91a16 16 0 006.16 6.16l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"></path></svg>Call us</a>
+</nav>
+</div></header>
+<main id="main">
+<!-- HERO -->
+<section id="hero">
+<div class="hero-img"></div>
+<div class="hero-body">
+<div class="hero-inner">
+<span class="hero-eyebrow">Building materials — Plovdiv</span>
+<h1 class="hero-title">Everything for your build —<br/> <em>all in one place</em></h1>
+<p class="hero-desc">Catalog of Bosstore's building materials — blocks and bricks, insulation, plasters, adhesives, pavers and more. Plovdiv, two locations.</p>
+<div class="hero-actions">
+<a class="btn btn-red" href="#categories"> Browse the catalog <svg fill="none" height="15" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" viewbox="0 0 24 24" width="15"><path d="M5 12h14M12 5l7 7-7 7"></path></svg>
+</a>
+<a class="btn btn-ghost" href="#locations">Find a location</a>
+</div>
+</div>
+</div>
+</section>
+<!-- STATS STRIP -->
+<div class="stats-strip">
+<div class="stats-strip-inner">
+<div class="stat-item"><span class="stat-num" data-count="205">205</span> <span class="stat-lbl">Products in the catalog</span></div>
+<div class="stat-item"><span class="stat-num" data-count="27">27</span> <span class="stat-lbl">Manufacturers</span></div>
+<div class="stat-item"><span class="stat-num" data-count="6">6</span> <span class="stat-lbl">Categories</span></div>
+<div class="stat-item"><span class="stat-num" data-count="2">2</span> <span class="stat-lbl">Locations in Plovdiv</span></div>
+</div>
+</div>
+<!-- CATEGORIES -->
+<section class="section" id="categories">
+<div class="container">
+<div class="section-hd">
+<div class="section-tag">Products</div>
+<h2 class="section-title">Categories</h2>
+<p class="section-desc">A full range of building materials — from structural work to finishing works.</p>
+</div>
+<div class="cat-grid">
+<a class="cat-card" href="grub-stroej.html">
+<div class="cat-media"><img alt="Kebe 12" height="400" loading="lazy" src="../produkti/img/t/p111.webp" width="400"/></div>
+<div class="cat-body">
+<div class="cat-label">Structural Work</div>
+<div class="cat-count">28 products</div>
+<div class="cat-sub">Bricks · Ceramic Blocks · Chimney Blocks · Cement</div>
+<span class="cat-arrow"><svg aria-hidden="true" fill="none" height="14" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" viewbox="0 0 24 24" width="14"><path d="M5 12h14M12 5l7 7-7 7"></path></svg></span>
+</div>
+</a>
+<a class="cat-card" href="pokrivni.html">
+<div class="cat-media"><img alt="IBL Portuguese roof tile" height="400" loading="lazy" src="../produkti/img/t/p087.webp" width="400"/></div>
+<div class="cat-body">
+<div class="cat-label">Roofing Materials</div>
+<div class="cat-count">22 products</div>
+<div class="cat-sub">Roof Tiles · Caps · Roofing Underlay</div>
+<span class="cat-arrow"><svg aria-hidden="true" fill="none" height="14" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" viewbox="0 0 24 24" width="14"><path d="M5 12h14M12 5l7 7-7 7"></path></svg></span>
+</div>
+</a>
+<a class="cat-card" href="izolacii.html">
+<div class="cat-media"><img alt="ISOVER Mineral wool Rio Twin 10/5" height="400" loading="lazy" src="../produkti/img/t/p001.webp" width="400"/></div>
+<div class="cat-body">
+<div class="cat-label">Insulation</div>
+<div class="cat-count">28 products</div>
+<div class="cat-sub">Mineral Wool · EPS · Waterproofing · Sound Insulation</div>
+<span class="cat-arrow"><svg aria-hidden="true" fill="none" height="14" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" viewbox="0 0 24 24" width="14"><path d="M5 12h14M12 5l7 7-7 7"></path></svg></span>
+</div>
+</a>
+<a class="cat-card" href="himiya.html">
+<div class="cat-media"><img alt="Ceresit CM 11 PLUS GRES" height="400" loading="lazy" src="../produkti/img/t/p031.webp" width="400"/></div>
+<div class="cat-body">
+<div class="cat-label">Construction Chemicals</div>
+<div class="cat-count">54 products</div>
+<div class="cat-sub">Gypsum · Cement-Based · Decorative Plasters · Paints</div>
+<span class="cat-arrow"><svg aria-hidden="true" fill="none" height="14" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" viewbox="0 0 24 24" width="14"><path d="M5 12h14M12 5l7 7-7 7"></path></svg></span>
+</div>
+</a>
+<a class="cat-card" href="suho.html">
+<div class="cat-media empty"><svg aria-hidden="true" fill="none" height="44" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.4" viewbox="0 0 24 24" width="44"><path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" x2="12" y1="22.08" y2="12"></line></svg></div>
+<div class="cat-body">
+<div class="cat-label">Dry Construction</div>
+<div class="cat-count">No products</div>
+<div class="cat-sub">Coming soon — no products published at the moment</div>
+<span class="cat-arrow"><svg aria-hidden="true" fill="none" height="14" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" viewbox="0 0 24 24" width="14"><path d="M5 12h14M12 5l7 7-7 7"></path></svg></span>
+</div>
+</a>
+<a class="cat-card" href="gradina.html">
+<div class="cat-media"><img alt="Semmelrock Appia Antica paving" height="400" loading="lazy" src="../produkti/img/t/p150.webp" width="400"/></div>
+<div class="cat-body">
+<div class="cat-label">Garden &amp; Exterior</div>
+<div class="cat-count">73 products</div>
+<div class="cat-sub">Paving · Slabs · Kerbs · Fencing · Steps</div>
+<span class="cat-arrow"><svg aria-hidden="true" fill="none" height="14" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" viewbox="0 0 24 24" width="14"><path d="M5 12h14M12 5l7 7-7 7"></path></svg></span>
+</div>
+</a>
+</div>
+</div>
+</section>
+<!-- POPULAR SUBCATEGORIES -->
+<section class="section" id="popular">
+<div class="container">
+<div class="section-hd">
+<div class="section-tag">Catalog</div>
+<h2 class="section-title">Largest categories</h2>
+</div>
+<div class="popular-grid">
+<a class="pop-card" href="grub-stroej.html#keramichni-blokove">
+<div class="pop-cat">Structural Work</div>
+<div class="pop-name">Ceramic Blocks</div>
+<div class="pop-list">12 products · Wienerberger · Kebe · Leitl</div>
+</a>
+<a class="pop-card" href="grub-stroej.html#tuhli">
+<div class="pop-cat">Structural Work</div>
+<div class="pop-name">Bricks</div>
+<div class="pop-list">4 products · Kebe · Wienerberger</div>
+</a>
+<a class="pop-card" href="himiya.html#tsimentovi-lepila">
+<div class="pop-cat">Construction Chemicals</div>
+<div class="pop-name">Cement Adhesives</div>
+<div class="pop-list">16 products · Weber · Mapei · Ceresit</div>
+</a>
+<a class="pop-card" href="himiya.html#dekorativni-mazilki">
+<div class="pop-cat">Construction Chemicals</div>
+<div class="pop-name">Decorative Plasters</div>
+<div class="pop-list">7 products · Weber · RÖFIX</div>
+</a>
+<a class="pop-card" href="izolacii.html#hidroizolatsiya">
+<div class="pop-cat">Insulation</div>
+<div class="pop-name">Waterproofing</div>
+<div class="pop-list">15 products · Hidromat · Marisan · Mapei</div>
+</a>
+<a class="pop-card" href="izolacii.html#vata">
+<div class="pop-cat">Insulation</div>
+<div class="pop-name">Mineral Wool</div>
+<div class="pop-list">7 products · Rockwool · Isover</div>
+</a>
+<a class="pop-card" href="pokrivni.html#keremidi">
+<div class="pop-cat">Roofing Materials</div>
+<div class="pop-name">Roof Tiles</div>
+<div class="pop-list">8 products · Bramac · IBL · Kebe</div>
+</a>
+<a class="pop-card" href="gradina.html#nastilki">
+<div class="pop-cat">Garden &amp; Exterior</div>
+<div class="pop-name">Paving</div>
+<div class="pop-list">21 products · Semmelrock</div>
+</a>
+</div>
+</div>
+</section>
+<!-- WHY BOSSTORE -->
+<section class="section" id="why">
+<div class="container">
+<div class="section-hd">
+<div class="section-tag" style="color:rgba(200,24,30,.7)">Why Bosstore</div>
+<h2 class="section-title" style="color:#fff">Your reliable partner</h2>
+</div>
+<div class="why-grid">
+<div class="why-card">
+<div class="why-icon">
+<svg fill="none" height="22" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="22"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+</div>
+<div class="why-title">Established brands</div>
+<div class="why-desc">The catalog includes products by Weber, Mapei, Knauf, Rockwool, Isover, Semmelrock, Wienerberger, Kebe, Bramac and other manufacturers.</div>
+</div>
+<div class="why-card">
+<div class="why-icon">
+<svg fill="none" height="22" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="22"><rect height="13" width="15" x="1" y="3"></rect><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon><circle cx="5.5" cy="18.5" r="2.5"></circle><circle cx="18.5" cy="18.5" r="2.5"></circle></svg>
+</div>
+<div class="why-title">Delivery to your site</div>
+<div class="why-desc">Delivery to your site in Plovdiv and the surrounding area — from vans to crane trucks.</div>
+</div>
+<div class="why-card">
+<div class="why-icon">
+<svg fill="none" height="22" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="22"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+</div>
+<div class="why-title">Two locations in Plovdiv</div>
+<div class="why-desc">Osvobozhdenie Blvd. (opposite the Mebelna Kashta furniture store) and Pazardzhishko Shose (at the roundabout with the ring road).</div>
+</div>
+<div class="why-card">
+<div class="why-icon">
+<svg fill="none" height="22" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="22"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"></path></svg>
+</div>
+<div class="why-title">Consultation</div>
+<div class="why-desc">Call us and we will point you to the right product for your site.</div>
+</div>
+</div>
+</div>
+</section>
+<!-- BRANDS -->
+<section class="section" id="brands">
+<div class="container">
+<div class="section-hd" style="text-align:center">
+<div class="section-tag" style="justify-content:center">Partners</div>
+<h2 class="section-title" style="text-align:center">Brands we rely on</h2>
+</div>
+<div aria-label="Brands" class="brands-marquee" role="group">
+<div class="brands-track">
+<div class="brand-card"><img alt="Weber" height="91" src="../assets/brands/weber-logo-1.jpg" width="173"/></div>
+<div class="brand-card"><img alt="Mapei" height="550" src="../assets/brands/mapei_logo_173x91.jpg" width="900"/></div>
+<div class="brand-card"><img alt="Isover" height="91" src="../assets/brands/isover_logo_173x91.png" width="173"/></div>
+<div class="brand-card"><img alt="Rockwool" height="91" src="../assets/brands/rockwool_logo_173x91.png" width="173"/></div>
+<div class="brand-card"><img alt="Ytong" height="91" src="../assets/brands/ytong_logo_173x91.png" width="173"/></div>
+<div class="brand-card"><img alt="Velux" height="91" src="../assets/brands/velux_logo_173x91.png" width="173"/></div>
+<div class="brand-card"><img alt="KEBE" height="91" src="../assets/brands/kebe_logo_173x91.png" width="173"/></div>
+<div class="brand-card"><div class="brand-name">Semmelrock</div></div>
+<div class="brand-card"><div class="brand-name">Wienerberger</div></div>
+<div class="brand-card"><div class="brand-name">Bramac</div></div>
+<div class="brand-card"><div class="brand-name">Knauf</div></div>
+<div class="brand-card"><div class="brand-name">RÖFIX</div></div>
+<div aria-hidden="true" class="brand-card"><img alt="" height="91" src="../assets/brands/weber-logo-1.jpg" width="173"/></div>
+<div aria-hidden="true" class="brand-card"><img alt="" height="550" src="../assets/brands/mapei_logo_173x91.jpg" width="900"/></div>
+<div aria-hidden="true" class="brand-card"><img alt="" height="91" src="../assets/brands/isover_logo_173x91.png" width="173"/></div>
+<div aria-hidden="true" class="brand-card"><img alt="" height="91" src="../assets/brands/rockwool_logo_173x91.png" width="173"/></div>
+<div aria-hidden="true" class="brand-card"><img alt="" height="91" src="../assets/brands/ytong_logo_173x91.png" width="173"/></div>
+<div aria-hidden="true" class="brand-card"><img alt="" height="91" src="../assets/brands/velux_logo_173x91.png" width="173"/></div>
+<div aria-hidden="true" class="brand-card"><img alt="" height="91" src="../assets/brands/kebe_logo_173x91.png" width="173"/></div>
+<div aria-hidden="true" class="brand-card"><div class="brand-name">Semmelrock</div></div>
+<div aria-hidden="true" class="brand-card"><div class="brand-name">Wienerberger</div></div>
+<div aria-hidden="true" class="brand-card"><div class="brand-name">Bramac</div></div>
+<div aria-hidden="true" class="brand-card"><div class="brand-name">Knauf</div></div>
+<div aria-hidden="true" class="brand-card"><div class="brand-name">RÖFIX</div></div>
+</div>
+</div>
+</div>
+</section>
+<!-- LOCATIONS -->
+<section class="section" id="locations">
+<div class="container">
+<div class="section-hd">
+<div class="section-tag">Locations</div>
+<h2 class="section-title">Find us</h2>
+<p class="section-desc">Two locations in Plovdiv.</p>
+</div>
+<div class="locations-grid">
+<div class="loc-card">
+<div class="loc-map">
+<iframe allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=42.1281776,24.770821&amp;output=embed&amp;hl=en&amp;z=17" title="Bosstore — Osvobozhdenie Blvd."></iframe>
+</div>
+<div class="loc-body">
+<div class="loc-badge">
+<svg fill="none" height="9" stroke="currentColor" stroke-width="2.5" viewbox="0 0 24 24" width="9"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"></path><circle cx="12" cy="10" r="3"></circle></svg> Location 1 — Trakia </div>
+<div class="loc-name">Osvobozhdenie Blvd., Plovdiv</div>
+<div class="loc-address">
+<svg fill="none" height="14" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="14"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"></path><circle cx="12" cy="10" r="3"></circle></svg> Trakia, Osvobozhdenie Blvd. (opposite the Mebelna Kashta furniture store), 4000 Plovdiv </div>
+<div class="loc-hours">
+<div class="loc-row"><span class="loc-day">Monday – Friday</span><span class="loc-time">08:00 – 17:30</span></div>
+<div class="loc-row"><span class="loc-day">Saturday</span><span class="loc-time">08:00 – 13:00</span></div>
+<div class="loc-row"><span class="loc-day">Sunday</span><span class="loc-time off">Closed</span></div>
+</div>
+<a class="loc-link" href="https://maps.app.goo.gl/jMkHQEpfkQmTqiTS7" rel="noopener" target="_blank">Open in Google Maps →</a>
+</div>
+</div>
+<div class="loc-card">
+<div class="loc-map">
+<iframe allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=42.1522244,24.6757791&amp;output=embed&amp;hl=en&amp;z=17" title="Bosstore — Pazardzhishko Shose"></iframe>
+</div>
+<div class="loc-body">
+<div class="loc-badge">
+<svg fill="none" height="9" stroke="currentColor" stroke-width="2.5" viewbox="0 0 24 24" width="9"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"></path><circle cx="12" cy="10" r="3"></circle></svg> Location 2 — Pazardzhishko Shose </div>
+<div class="loc-name">Pazardzhishko Shose, Plovdiv</div>
+<div class="loc-address">
+<svg fill="none" height="14" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="14"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"></path><circle cx="12" cy="10" r="3"></circle></svg> Pazardzhishko Shose (at the roundabout with the ring road), 4205 Plovdiv </div>
+<div class="loc-hours">
+<div class="loc-row"><span class="loc-day">Monday – Friday</span><span class="loc-time">08:00 – 17:30</span></div>
+<div class="loc-row"><span class="loc-day">Saturday</span><span class="loc-time">08:00 – 13:00</span></div>
+<div class="loc-row"><span class="loc-day">Sunday</span><span class="loc-time off">Closed</span></div>
+</div>
+<a class="loc-link" href="https://maps.app.goo.gl/phTkWQR1aMp5qJtg7" rel="noopener" target="_blank">Open in Google Maps →</a>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- CTA BANNER -->
+<section id="cta">
+<div class="cta-inner">
+<div>
+<div class="cta-title">Need a consultation?</div>
+<div class="cta-sub">Call us and our specialists will point you to the right product.</div>
+</div>
+<div style="display:flex;gap:12px;flex-wrap:wrap">
+<a class="btn btn-white" href="tel:+359884556690">
+<svg fill="none" height="15" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" viewbox="0 0 24 24" width="15"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.4 10.5 19.79 19.79 0 01.34 1.84 2 2 0 012.32 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 7.91a16 16 0 006.16 6.16l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"></path></svg>
+        +359 884 55 6690
+      </a>
+</div>
+</div>
+</section>
+</main>
+<!-- FOOTER -->
+<footer>
+<div class="footer-top">
+<div><img alt="Bosstore" class="foot-logo" height="48" loading="lazy" src="../assets/brand/logo-white.svg?v=2be259f6" width="156"/><div class="foot-tagline">Building materials in Plovdiv. Delivery to your site in Plovdiv and the surrounding area.</div></div>
+<div><div class="foot-heading">Categories</div><div class="foot-links"><a href="grub-stroej.html">Structural Work</a><a href="pokrivni.html">Roofing</a><a href="izolacii.html">Insulation</a> <a href="himiya.html">Construction Chemicals</a><a href="suho.html">Dry Construction</a><a href="gradina.html">Garden</a></div></div>
+<div><div class="foot-heading">Information</div><div class="foot-links one"><a href="index.html#locations">Locations &amp; Contacts</a><a href="dostavka.html">Delivery</a><a href="poveritelnost.html">Privacy Policy</a></div></div>
+<div><div class="foot-heading">Contact</div><div class="foot-contact">
+<div>
+<div class="foot-contact-row"><svg aria-hidden="true" fill="none" height="13" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" viewbox="0 0 24 24" width="13"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.4 10.5 19.79 19.79 0 01.34 1.84 2 2 0 012.32 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 7.91a16 16 0 006.16 6.16l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"></path></svg><strong><a href="tel:+359884556690">+359 884 55 6690</a></strong></div>
+<div class="foot-contact-row"><svg aria-hidden="true" fill="none" height="13" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="13"><path d="M4 4h16a2 2 0 012 2v12a2 2 0 01-2 2H4a2 2 0 01-2-2V6a2 2 0 012-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg><a href="mailto:sales@bosstore.bg">sales@bosstore.bg</a></div>
+<div class="foot-contact-row"><svg aria-hidden="true" fill="none" height="12" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="12"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg><span class="nowrap">Mon–Fri 08:00–17:30 · Sat 08:00–13:00<br/>Sunday — closed</span></div>
+</div>
+<div>
+<div class="foot-contact-row"><svg aria-hidden="true" fill="none" height="13" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="13"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"></path><circle cx="12" cy="10" r="3"></circle></svg><span>Trakia, Osvobozhdenie Blvd. (opposite the Mebelna Kashta furniture store), 4000 Plovdiv</span></div>
+<div class="foot-contact-row"><svg aria-hidden="true" fill="none" height="13" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="13"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"></path><circle cx="12" cy="10" r="3"></circle></svg><span>Pazardzhishko Shose (at the roundabout with the ring road), 4205 Plovdiv</span></div>
+</div>
+</div></div>
+</div>
+<div class="footer-bottom"><div class="footer-copy">© 2026 BOSSTORE Ltd</div></div>
+</footer>
+</body>
+</html>

@@ -1,12 +1,12 @@
 (function(){
  var sf=document.querySelector('.nav-search');
- if(sf){var inp=sf.querySelector('input'),box=sf.querySelector('.search-results'),root=sf.getAttribute('data-root')||'',data=null,loading=false,sel=-1;
+ if(sf){var inp=sf.querySelector('input'),box=sf.querySelector('.search-results'),root=sf.getAttribute('data-root')||'',EN=document.documentElement.lang==='en',data=null,loading=false,sel=-1;
   function norm(s){return (s||'').toLowerCase()}
-  function load(cb){if(data)return cb();if(loading)return;loading=true;var s=document.createElement('script');s.src=root+'assets/search.js';s.onload=function(){data=window.BOSS_SEARCH||[];cb()};s.onerror=function(){data=[];cb()};document.head.appendChild(s)}
+  function load(cb){if(data)return cb();if(loading)return;loading=true;var s=document.createElement('script');s.src=(sf.getAttribute('data-assets')||root)+'assets/'+(EN?'search-en.js':'search.js');s.onload=function(){data=window.BOSS_SEARCH||[];cb()};s.onerror=function(){data=[];cb()};document.head.appendChild(s)}
   function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
   function render(){var q=norm(inp.value).trim();sel=-1;if(q.length<2){box.hidden=true;box.innerHTML='';return}
-   var tk=q.split(/\s+/),res=[];for(var i=0;i<data.length&&res.length<8;i++){var d=data[i],h=norm(d[0]+' '+d[1]+' '+d[2]);if(tk.every(function(w){return h.indexOf(w)>-1}))res.push(d)}
-   box.innerHTML=res.length?res.map(function(d){return '<a href="'+root+d[3]+'">'+esc(d[0])+(d[1]?'<small>'+esc(d[1])+'</small>':'')+'</a>'}).join(''):'<div class="search-empty">Няма намерени продукти.</div>';box.hidden=false}
+   var tk=q.split(/\s+/),res=[];for(var i=0;i<data.length&&res.length<8;i++){var d=data[i],h=norm(d[0]+' '+d[1]+' '+d[2]+' '+(d[4]||''));if(tk.every(function(w){return h.indexOf(w)>-1}))res.push(d)}
+   box.innerHTML=res.length?res.map(function(d){return '<a href="'+root+d[3]+'">'+esc(d[0])+(d[1]?'<small>'+esc(d[1])+'</small>':'')+'</a>'}).join(''):'<div class="search-empty">'+(EN?'No products found.':'Няма намерени продукти.')+'</div>';box.hidden=false}
   inp.addEventListener('input',function(){load(render)});
   inp.addEventListener('focus',function(){if(inp.value.length>1)load(render);else load(function(){})});
   inp.addEventListener('keydown',function(e){var a=box.querySelectorAll('a');
