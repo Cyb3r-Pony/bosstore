@@ -28,7 +28,7 @@ img{max-width:100%;display:block;height:auto}
 /* header + nav */
 #header{position:sticky;top:0;z-index:500;background:#fff;border-bottom:2px solid var(--red);box-shadow:0 1px 8px rgba(0,0,0,.07)}
 .header-inner{max-width:1280px;margin:0 auto;padding:0 28px;display:flex;align-items:center;justify-content:space-between;height:68px;gap:16px}
-.logo{display:flex;flex-direction:column;line-height:1;flex-shrink:0}
+.logo{display:flex;align-items:center;flex-shrink:0}.logo img{height:44px;width:auto;display:block}@media(max-width:480px){.logo img{height:38px}}
 .logo-name{font-size:1.6rem;font-weight:800;letter-spacing:-.035em;color:var(--dark)}
 .logo-name span{color:var(--red)}
 .logo-tagline{font-size:.5rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--grey-mid);margin-top:3px}
@@ -65,7 +65,7 @@ img{max-width:100%;display:block;height:auto}
 /* footer */
 footer{background:var(--dark);color:rgba(255,255,255,.6)}
 .footer-top{max-width:1280px;margin:0 auto;padding:56px 28px 36px;display:grid;grid-template-columns:1.6fr 1fr 1fr 1.2fr;gap:40px}
-.foot-logo-name{font-size:1.4rem;font-weight:800;color:#fff;letter-spacing:-.03em;margin-bottom:12px}
+.foot-logo{display:block;height:40px;width:auto;margin-bottom:14px}
 .foot-logo-name span{color:var(--red)}
 .foot-tagline{font-size:.84rem;color:rgba(255,255,255,.55);line-height:1.7;max-width:260px}
 .foot-heading{font-size:.67rem;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:#fff;margin-bottom:14px}

@@ -40,7 +40,7 @@ img{max-width:100%;display:block;height:auto}
 /* header + nav */
 #header{position:sticky;top:0;z-index:500;background:#fff;border-bottom:2px solid var(--red);box-shadow:0 1px 8px rgba(0,0,0,.07)}
 .header-inner{max-width:1280px;margin:0 auto;padding:0 28px;display:flex;align-items:center;justify-content:space-between;height:68px;gap:16px}
-.logo{display:flex;flex-direction:column;line-height:1;flex-shrink:0}
+.logo{display:flex;align-items:center;flex-shrink:0}.logo img{height:44px;width:auto;display:block}@media(max-width:480px){.logo img{height:38px}}
 .logo-name{font-size:1.6rem;font-weight:800;letter-spacing:-.035em;color:var(--dark)}
 .logo-name span{color:var(--red)}
 .logo-tagline{font-size:.5rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--grey-mid);margin-top:3px}
@@ -77,7 +77,7 @@ img{max-width:100%;display:block;height:auto}
 /* footer */
 footer{background:var(--dark);color:rgba(255,255,255,.6)}
 .footer-top{max-width:1280px;margin:0 auto;padding:56px 28px 36px;display:grid;grid-template-columns:1.6fr 1fr 1fr 1.2fr;gap:40px}
-.foot-logo-name{font-size:1.4rem;font-weight:800;color:#fff;letter-spacing:-.03em;margin-bottom:12px}
+.foot-logo{display:block;height:40px;width:auto;margin-bottom:14px}
 .foot-logo-name span{color:var(--red)}
 .foot-tagline{font-size:.84rem;color:rgba(255,255,255,.55);line-height:1.7;max-width:260px}
 .foot-heading{font-size:.67rem;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:#fff;margin-bottom:14px}
@@ -400,7 +400,7 @@ def header_html(active, pre):
   <div class="topbar-group"><div class="topbar-item hide-sm">{CLOCK}<span>Пон–Пет: 08:00–17:30 &nbsp;·&nbsp; Съб: 08:00–13:00</span></div></div>
 </div></div>
 <header id="header"><div class="header-inner">
-  <a href="{pre}index.html" class="logo" aria-label="Босстор — начална страница"><div class="logo-name">BO'<span>store</span></div><div class="logo-tagline">Строителни материали</div></a>
+  <a href="{pre}index.html" class="logo" aria-label="Босстор — начална страница"><img src="{pre}assets/brand/logo.svg" alt="Босстор — строителни материали" width="176" height="44"/></a>
   <button class="menu-toggle" type="button" aria-label="Меню" aria-expanded="false" aria-controls="main-nav">{BARS}</button>
   <nav class="main-nav" id="main-nav" aria-label="Основна навигация">
 {nav_html(active, pre)}
@@ -417,7 +417,7 @@ def footer_html(pre):
 </div></div>
 <footer>
   <div class="footer-top">
-    <div><div class="foot-logo-name">BO'<span>store</span></div><div class="foot-tagline">Строителни материали в Пловдив. Доставка до обект в Пловдив и околността.</div></div>
+    <div><img class="foot-logo" src="{pre}assets/brand/logo-white.svg" alt="Босстор" width="160" height="40" loading="lazy"/><div class="foot-tagline">Строителни материали в Пловдив. Доставка до обект в Пловдив и околността.</div></div>
     <div><div class="foot-heading">Категории</div><div class="foot-links">
       <a href="{pre}grub-stroej.html">Груб строеж</a><a href="{pre}pokrivni.html">Покривни</a><a href="{pre}izolacii.html">Изолации</a>
       <a href="{pre}himiya.html">Строителна химия</a><a href="{pre}suho.html">Сухо строителство</a><a href="{pre}gradina.html">Градина</a></div></div>
@@ -445,6 +445,7 @@ def head_html(title, desc, pre, canon, og_image=None, jsonld=None, extra_css=Tru
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(desc)}"/>
 <link rel="canonical" href="{SITE}/{canon}"/>
+<link rel="icon" href="{pre}favicon.svg" type="image/svg+xml"/><link rel="icon" href="{pre}favicon.ico" sizes="48x48"/><link rel="apple-touch-icon" href="{pre}apple-touch-icon.png"/><meta name="theme-color" content="#C8181E"/>
 <meta property="og:type" content="website"/><meta property="og:locale" content="bg_BG"/><meta property="og:site_name" content="Босстор"/>
 <meta property="og:title" content="{esc(title)}"/><meta property="og:description" content="{esc(desc)}"/><meta property="og:url" content="{SITE}/{canon}"/>{ogi}
 <link rel="preload" href="{pre}assets/fonts/inter-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin/>
@@ -631,7 +632,7 @@ def build_legal():
 <h2>3. Срок на съхранение</h2>
 <p>Само за времето, необходимо за съответната цел, и за срока, изискван от закон.</p>
 <h2>4. Бисквитки и външни услуги</h2>
-<p>Сайтът не използва бисквитки, анализ на посещаемостта или реклама. Шрифтовете се зареждат от нашия сървър. Картата на страница „Начало“ се зарежда от Google Maps само след като натиснете „Покажи картата“ — тогава Google получава вашия IP адрес и може да постави бисквитки (<a href="https://policies.google.com/privacy" rel="noopener">политика на Google</a>).</p>
+<p>Сайтът не използва собствени бисквитки, анализ на посещаемостта или реклама. Шрифтовете се зареждат от нашия сървър. Страница „Начало“ съдържа вградени карти от Google Maps (по-долу на страницата). При зареждането им Google получава вашия IP адрес и може да постави бисквитки (<a href="https://policies.google.com/privacy" rel="noopener">политика на Google</a>).</p>
 <h2>5. Получатели</h2>
 <p>Не продаваме данни и не ги използваме за маркетинг. Те могат да бъдат достъпни за доставчика на хостинг на сайта и за публични органи, когато закон го изисква. Не предаваме данни извън ЕС/ЕИП, освен при зареждане на Google Maps по ваше желание.</p>
 <h2>6. Вашите права</h2>

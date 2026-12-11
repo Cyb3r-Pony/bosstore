@@ -6,6 +6,7 @@
   <title>Босстор – Строителни материали | Пловдив</title>
   <meta name="description" content="Каталог на строителните материали на Босстор — блокове и тухли, изолации, мазилки, лепила, павета и още. Пловдив, два обекта." />
   <link rel="canonical" href="https://bosstore.bg/"/>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml"/><link rel="icon" href="favicon.ico" sizes="48x48"/><link rel="apple-touch-icon" href="apple-touch-icon.png"/><meta name="theme-color" content="#C8181E"/>
   <meta property="og:type" content="website"/><meta property="og:locale" content="bg_BG"/><meta property="og:site_name" content="Босстор"/>
   <meta property="og:title" content="Босстор – Строителни материали | Пловдив"/><meta property="og:description" content="Каталог на строителните материали на Босстор — блокове и тухли, изолации, мазилки, лепила, павета и още. Пловдив, два обекта."/><meta property="og:url" content="https://bosstore.bg/"/>
   <link rel="preload" href="assets/fonts/inter-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin/>
@@ -23,11 +24,11 @@
       overflow: hidden;
     }
     .hero-img {
-      position: absolute; inset: 0; opacity: .05;
-      background-image: linear-gradient(rgba(255,255,255,.6) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.6) 1px, transparent 1px);
-      background-size: 60px 60px;
+      position: absolute; inset: 0;
+      background: linear-gradient(180deg, rgba(16,16,18,.58), rgba(16,16,18,.42) 55%, rgba(16,16,18,.7)), url(assets/img/hero.webp) center bottom / cover no-repeat;
+      background-color: var(--dark);
     }
-    .hero-img::after { content: ''; position: absolute; right: 0; top: 0; bottom: 0; width: 40%; background: linear-gradient(135deg, transparent 30%, rgba(200,24,30,.9) 100%); opacity: .6; }
+    @media (max-width: 960px) { .hero-img { background-image: linear-gradient(180deg, rgba(16,16,18,.6), rgba(16,16,18,.5)), url(assets/img/hero-sm.webp); } }
     .hero-body {
       flex: 1;
       position: relative; z-index: 2;
@@ -173,6 +174,8 @@
       box-shadow: var(--shadow);
     }
     .loc-map { height: 240px; background: #ddd; }
+    .loc-link { display:inline-block; margin-top:14px; font-weight:700; font-size:.88rem; color:var(--red); }
+    .loc-link:hover { text-decoration:underline; }
     .loc-map iframe { width: 100%; height: 100%; border: none; display: block; }
     .loc-body { padding: 26px; }
     .loc-badge {
@@ -243,7 +246,7 @@
   </div>
 </div></div>
 <header id="header"><div class="header-inner">
-  <a href="index.html" class="logo" aria-label="Босстор — начална страница"><div class="logo-name">BO'<span>store</span></div><div class="logo-tagline">Строителни материали</div></a>
+  <a href="index.html" class="logo" aria-label="Босстор — начална страница"><img src="assets/brand/logo.svg" alt="Босстор — строителни материали" width="176" height="44"/></a>
   <button class="menu-toggle" type="button" aria-label="Меню" aria-expanded="false" aria-controls="main-nav"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
   <nav class="main-nav" id="main-nav" aria-label="Основна навигация">
 <div class="nav-item"><a href="grub-stroej.html" class="nav-link">Груб строеж<svg class="nav-chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></a><div class="dropdown dropdown-mega"><div><div class="mega-heading">Стена</div>
@@ -557,7 +560,7 @@
 
       <div class="loc-card">
         <div class="loc-map">
-          <div class="map-consent" data-map="https://maps.google.com/maps?q=42.1280904,24.7688041&amp;output=embed&amp;hl=bg&amp;z=16" data-title="Босстор — бул. Освобождение"><p>Картата се зарежда от Google Maps. С натискане на бутона разрешавате връзка с Google.</p><button type="button" class="btn-map">Покажи картата</button><a href="https://www.google.com/maps?q=42.1280904,24.7688041" target="_blank" rel="noopener">Отвори в Google Maps</a></div>
+          <iframe src="https://maps.google.com/maps?q=42.1281776,24.770821&amp;output=embed&amp;hl=bg&amp;z=17" title="Босстор — бул. Освобождение" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
         </div>
         <div class="loc-body">
           <div class="loc-badge">
@@ -574,12 +577,13 @@
             <div class="loc-row"><span class="loc-day">Събота</span><span class="loc-time">08:00 – 13:00</span></div>
             <div class="loc-row"><span class="loc-day">Неделя</span><span class="loc-time off">Почивен ден</span></div>
           </div>
+          <a class="loc-link" href="https://maps.app.goo.gl/jMkHQEpfkQmTqiTS7" target="_blank" rel="noopener">Отвори в Google Maps →</a>
         </div>
       </div>
 
       <div class="loc-card">
         <div class="loc-map">
-          <div class="map-consent" data-map="https://maps.google.com/maps?q=Пазарджишко+шосе+кръгово+Пловдив&amp;output=embed&amp;hl=bg&amp;z=15" data-title="Босстор — Пазарджишко шосе"><p>Картата се зарежда от Google Maps. С натискане на бутона разрешавате връзка с Google.</p><button type="button" class="btn-map">Покажи картата</button><a href="https://www.google.com/maps/search/?api=1&amp;query=%D0%9F%D0%B0%D0%B7%D0%B0%D1%80%D0%B4%D0%B6%D0%B8%D1%88%D0%BA%D0%BE+%D1%88%D0%BE%D1%81%D0%B5+%D0%9F%D0%BB%D0%BE%D0%B2%D0%B4%D0%B8%D0%B2" target="_blank" rel="noopener">Отвори в Google Maps</a></div>
+          <iframe src="https://maps.google.com/maps?q=42.1522244,24.6757791&amp;output=embed&amp;hl=bg&amp;z=17" title="Босстор — Пазарджишко шосе" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
         </div>
         <div class="loc-body">
           <div class="loc-badge">
@@ -596,6 +600,7 @@
             <div class="loc-row"><span class="loc-day">Събота</span><span class="loc-time">08:00 – 13:00</span></div>
             <div class="loc-row"><span class="loc-day">Неделя</span><span class="loc-time off">Почивен ден</span></div>
           </div>
+          <a class="loc-link" href="https://maps.app.goo.gl/phTkWQR1aMp5qJtg7" target="_blank" rel="noopener">Отвори в Google Maps →</a>
         </div>
       </div>
 
@@ -625,7 +630,7 @@
 <!-- FOOTER -->
 <footer>
   <div class="footer-top">
-    <div><div class="foot-logo-name">BO'<span>store</span></div><div class="foot-tagline">Строителни материали в Пловдив. Доставка до обект в Пловдив и околността.</div></div>
+    <div><img class="foot-logo" src="assets/brand/logo-white.svg" alt="Босстор" width="160" height="40" loading="lazy"/><div class="foot-tagline">Строителни материали в Пловдив. Доставка до обект в Пловдив и околността.</div></div>
     <div><div class="foot-heading">Категории</div><div class="foot-links">
       <a href="grub-stroej.html">Груб строеж</a><a href="pokrivni.html">Покривни</a><a href="izolacii.html">Изолации</a>
       <a href="himiya.html">Строителна химия</a><a href="suho.html">Сухо строителство</a><a href="gradina.html">Градина</a></div></div>
