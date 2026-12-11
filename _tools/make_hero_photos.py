@@ -1,12 +1,13 @@
 """Builds the hero slideshow images (assets/img/hero-N.webp + hero-N-sm.webp) from the Pexels photos.
 Usage: python3 _tools/make_hero_photos.py <dir with the original jpgs>
-Order of slides: brick wall, cement bags, paint roller, steel beams, concrete blocks."""
+Order of slides: brick wall, roof tiles, cement bags, paint roller, steel beams, concrete blocks."""
 import os, sys
 from PIL import Image
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = sys.argv[1]
 # (file, focus x, focus y) — focus = which part of the photo stays visible when cropped to 16:9
-SLIDES = [("pexels-alesiakozik-7916108.jpg", .5, .5), ("pexels-aksakal-29817952.jpg", .5, .62),
+SLIDES = [("pexels-alesiakozik-7916108.jpg", .5, .5), ("pexels-vasily-kleymenov-137433939-19603110.jpg", .5, .6),
+          ("pexels-aksakal-29817952.jpg", .5, .62),
           ("pexels-kseniachernaya-5691630.jpg", .5, .5), ("pexels-michael-orshan-2159363670-36003986.jpg", .5, .55),
           ("pexels-peter-dyllong-2158803154-36386830.jpg", .5, .5)]
 def crop(im, ratio, fx, fy):
