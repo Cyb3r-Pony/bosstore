@@ -3,3 +3,4 @@ __pycache__/
 *.pyc
 # old-site reference material (screenshots, saved HTML, notes) – kept locally, not part of the site
 _reference/
+logo-options/
