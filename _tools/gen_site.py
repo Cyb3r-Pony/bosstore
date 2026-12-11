@@ -49,7 +49,7 @@ img{max-width:100%;display:block;height:auto}
 /* header + nav */
 #header{position:sticky;top:0;z-index:500;background:#fff;border-bottom:2px solid var(--red);box-shadow:0 1px 8px rgba(0,0,0,.07)}
 .header-inner{max-width:1280px;margin:0 auto;padding:0 28px;display:flex;align-items:center;justify-content:space-between;height:68px;gap:16px}
-.logo{display:flex;align-items:center;flex-shrink:0}.logo img{height:44px;width:auto;display:block}@media(max-width:480px){.logo img{height:38px}}
+.logo{display:flex;align-items:center;flex-shrink:0}.logo img{height:54px;width:auto;display:block}@media(max-width:480px){.logo img{height:40px}}
 .logo-name{font-size:1.6rem;font-weight:800;letter-spacing:-.035em;color:var(--dark)}
 .logo-name span{color:var(--red)}
 .logo-tagline{font-size:.5rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--grey-mid);margin-top:3px}
@@ -101,7 +101,7 @@ img{max-width:100%;display:block;height:auto}
 /* footer */
 footer{background:var(--dark);color:rgba(255,255,255,.6)}
 .footer-top{max-width:1280px;margin:0 auto;padding:30px 28px 20px;display:grid;grid-template-columns:minmax(170px,.8fr) auto auto minmax(0,2.2fr);gap:24px 36px;align-items:start}
-.foot-logo{display:block;height:36px;width:auto;margin-bottom:10px}
+.foot-logo{display:block;height:48px;width:auto;margin-bottom:10px}
 .foot-tagline{font-size:.8rem;color:rgba(255,255,255,.55);line-height:1.55;max-width:230px}
 .foot-heading{font-size:.67rem;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:#fff;margin-bottom:10px}
 .foot-links{display:grid;grid-template-columns:auto auto;gap:7px 22px;white-space:nowrap}.foot-links.one{grid-template-columns:auto}
@@ -468,7 +468,7 @@ def header_html(active, pre):
   <div class="topbar-group"><div class="topbar-item hide-sm">{CLOCK}<span>Пон–Пет: 08:00–17:30 &nbsp;·&nbsp; Съб: 08:00–13:00</span></div></div>
 </div></div>
 <header id="header"><div class="header-inner">
-  <a href="{pre}index.html" class="logo" aria-label="Босстор — начална страница"><img src="{pre}assets/brand/logo.svg" alt="Босстор — строителни материали" width="176" height="44"/></a>
+  <a href="{pre}index.html" class="logo" aria-label="Босстор — начална страница"><img src="{pre}assets/brand/logo.svg" alt="Босстор — строителни материали" width="175" height="54"/></a>
   <button class="menu-toggle" type="button" aria-label="Меню" aria-expanded="false" aria-controls="main-nav">{BARS}</button>
   <nav class="main-nav" id="main-nav" aria-label="Основна навигация">
 {nav_html(active, pre)}
@@ -485,7 +485,7 @@ def footer_html(pre):
 </div></div>
 <footer>
   <div class="footer-top">
-    <div><img class="foot-logo" src="{pre}assets/brand/logo-white.svg" alt="Босстор" width="160" height="40" loading="lazy"/><div class="foot-tagline">Строителни материали в Пловдив. Доставка до обект в Пловдив и околността.</div></div>
+    <div><img class="foot-logo" src="{pre}assets/brand/logo-white.svg" alt="Босстор" width="156" height="48" loading="lazy"/><div class="foot-tagline">Строителни материали в Пловдив. Доставка до обект в Пловдив и околността.</div></div>
     <div><div class="foot-heading">Категории</div><div class="foot-links">
       <a href="{pre}grub-stroej.html">Груб строеж</a><a href="{pre}pokrivni.html">Покривни</a><a href="{pre}izolacii.html">Изолации</a>
       <a href="{pre}himiya.html">Строителна химия</a><a href="{pre}suho.html">Сухо строителство</a><a href="{pre}gradina.html">Градина</a></div></div>
