@@ -30,7 +30,7 @@ img{max-width:100%;display:block;height:auto}
 
 /* top bar */
 .topbar{background:var(--dark-3);color:rgba(255,255,255,.7);font-size:.78rem;font-weight:500}
-.topbar-inner{max-width:1280px;margin:0 auto;padding:8px 28px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px 24px}
+.topbar-inner{max-width:1280px;margin:0 auto;padding:8px 28px;display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:8px 24px}
 .topbar-group{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
 .topbar-item{display:flex;align-items:center;gap:6px}
 .topbar-item svg{opacity:.55;flex-shrink:0}
@@ -46,6 +46,7 @@ img{max-width:100%;display:block;height:auto}
 .logo-tagline{font-size:.5rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--grey-mid);margin-top:3px}
 .menu-toggle{display:none;width:44px;height:44px;border:1px solid var(--border);border-radius:var(--radius);background:#fff;color:var(--dark);cursor:pointer;align-items:center;justify-content:center;margin-left:auto}
 .main-nav{display:flex;align-items:center;gap:0}
+@media(min-width:1025px){.main-nav{flex:1;justify-content:center;position:relative;padding-right:132px}.nav-call{position:absolute;right:0;margin-left:0}}
 .nav-item{position:relative}
 .nav-link{display:flex;align-items:center;gap:4px;padding:8px 13px;font-size:.84rem;font-weight:600;color:var(--dark-3);border-radius:var(--radius);transition:color var(--ease),background var(--ease);white-space:nowrap}
 .nav-link:hover,.nav-item:hover>.nav-link,.nav-link.active{color:var(--red);background:#fdf1f1}
@@ -228,6 +229,10 @@ CATALOG_CSS += r"""
 @media(max-width:768px){.legal{padding:28px 18px 56px}}
 """
 SITE_JS = r"""(function(){
+ var cs=document.querySelectorAll('[data-count]');
+ function run(e){var n=+e.getAttribute('data-count'),t0=null,d=1400;if(matchMedia('(prefers-reduced-motion:reduce)').matches){e.textContent=n;return}
+  function st(ts){if(!t0)t0=ts;var p=Math.min((ts-t0)/d,1),v=Math.round(n*(1-Math.pow(1-p,3)));e.textContent=v;if(p<1)requestAnimationFrame(st)}requestAnimationFrame(st)}
+ if(cs.length){if('IntersectionObserver'in window){var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){run(x.target);io.unobserve(x.target)}})},{threshold:.4});cs.forEach(function(e){e.textContent='0';io.observe(e)})}else{cs.forEach(function(e){e.textContent=e.getAttribute('data-count')})}}
  var bt=document.getElementById('back-top');
  if(bt){window.addEventListener('scroll',function(){bt.classList.toggle('show',window.scrollY>500)},{passive:true});
   bt.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'})});}

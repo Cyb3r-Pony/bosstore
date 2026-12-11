@@ -68,19 +68,21 @@
     .btn-ghost:hover { border-color: rgba(255,255,255,.7); background: rgba(255,255,255,.06); }
 
     /* Stats strip — below hero, not inside it */
-    .stats-strip { background: var(--dark-2); border-bottom: 1px solid rgba(255,255,255,.06); }
+    .stats-strip { background: linear-gradient(135deg, #C8181E 0%, #a31217 100%); position: relative; }
     .stats-strip-inner {
       max-width: 1280px; margin: 0 auto;
       padding: 0 28px;
       display: grid; grid-template-columns: repeat(4, 1fr);
     }
     .stat-item {
-      padding: 26px 20px; text-align: center;
-      border-right: 1px solid rgba(255,255,255,.07);
+      padding: 30px 20px; text-align: center;
+      border-right: 1px solid rgba(255,255,255,.18);
+      transition: background .25s, transform .25s;
     }
+    .stat-item:hover { background: rgba(255,255,255,.1); transform: translateY(-2px); }
     .stat-item:last-child { border-right: none; }
-    .stat-num  { display: block; font-size: 1.8rem; font-weight: 800; color: #fff; line-height: 1; }
-    .stat-lbl  { display: block; font-size: .72rem; font-weight: 500; letter-spacing: .06em; text-transform: uppercase; color: rgba(255,255,255,.38); margin-top: 5px; }
+    .stat-num  { display: block; font-size: 2.2rem; font-variant-numeric: tabular-nums; font-weight: 800; color: #fff; line-height: 1; }
+    .stat-lbl  { display: block; font-size: .72rem; font-weight: 500; letter-spacing: .06em; text-transform: uppercase; color: rgba(255,255,255,.85); margin-top: 7px; }
 
     /* ── SECTIONS COMMON ─────────────────────────────────── */
     .section { padding: 80px 28px; }
@@ -150,20 +152,21 @@
 
     /* ── BRANDS ──────────────────────────────────────────── */
     #brands { background: #fff; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
-    .brands-grid {
-      display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px;
-    }
+    .brands-marquee { overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+    .brands-track { display: flex; gap: 16px; width: max-content; animation: brands-move 40s linear infinite; }
+    .brands-marquee:hover .brands-track { animation-play-state: paused; }
+    @keyframes brands-move { from { transform: translateX(-50%); } to { transform: translateX(0); } }
+    @media (prefers-reduced-motion: reduce) { .brands-marquee { overflow-x: auto; -webkit-mask-image: none; mask-image: none; } }
     .brand-card {
-      border: 1px solid var(--border); border-radius: var(--radius-lg);
-      padding: 18px 14px;
+      flex: 0 0 auto; width: 190px;
+      border: 1px solid var(--border); border-radius: var(--radius-lg); background: #fff;
+      padding: 18px 14px; min-height: 96px;
       display: flex; align-items: center; justify-content: center;
-      min-height: 84px;
-      filter: grayscale(1); opacity: .6;
-      transition: filter var(--ease), opacity var(--ease), border-color var(--ease);
+      transition: border-color var(--ease), transform var(--ease), box-shadow var(--ease);
     }
-    .brand-card:hover { filter: grayscale(0); opacity: 1; border-color: var(--red); }
-    .brand-card img { max-height: 44px; max-width: 100%; object-fit: contain; }
-    .brand-name { font-size: .82rem; font-weight: 700; color: var(--dark-3); text-align: center; }
+    .brand-card:hover { border-color: var(--red); transform: translateY(-3px); box-shadow: 0 6px 18px rgba(0,0,0,.08); }
+    .brand-card img { max-height: 52px; max-width: 100%; object-fit: contain; }
+    .brand-name { font-size: 1.15rem; font-weight: 800; letter-spacing: -.01em; color: var(--dark-3); text-align: center; }
 
     /* ── LOCATIONS ───────────────────────────────────────── */
     #locations { background: var(--grey-light); }
@@ -207,7 +210,6 @@
     /* ── RESPONSIVE ──────────────────────────────────────── */
     @media (max-width: 1080px) {
       .cat-grid          { grid-template-columns: repeat(2, 1fr); }
-      .brands-grid       { grid-template-columns: repeat(3, 1fr); }
       .why-grid          { grid-template-columns: repeat(2, 1fr); }
       .popular-grid      { grid-template-columns: repeat(2, 1fr); }
       .footer-top        { grid-template-columns: 1fr 1fr; gap: 28px; }
@@ -340,19 +342,19 @@
 <div class="stats-strip">
   <div class="stats-strip-inner">
     <div class="stat-item">
-      <span class="stat-num">205</span>
+      <span class="stat-num" data-count="205">205</span>
       <span class="stat-lbl">Продукта в каталога</span>
     </div>
     <div class="stat-item">
-      <span class="stat-num">27</span>
+      <span class="stat-num" data-count="27">27</span>
       <span class="stat-lbl">Производители</span>
     </div>
     <div class="stat-item">
-      <span class="stat-num">6</span>
+      <span class="stat-num" data-count="6">6</span>
       <span class="stat-lbl">Категории</span>
     </div>
     <div class="stat-item">
-      <span class="stat-num">2</span>
+      <span class="stat-num" data-count="2">2</span>
       <span class="stat-lbl">Обекта в Пловдив</span>
     </div>
   </div>
@@ -531,19 +533,33 @@
       <div class="section-tag" style="justify-content:center">Партньори</div>
       <h2 class="section-title" style="text-align:center">Марки, на които разчитаме</h2>
     </div>
-    <div class="brands-grid">
-      <div class="brand-card"><img src="assets/brands/weber-logo-1.jpg" alt="Weber" width="173" height="91" loading="lazy"></div>
-      <div class="brand-card"><img src="assets/brands/mapei_logo_173x91.jpg" alt="Mapei" width="900" height="550" loading="lazy"></div>
-      <div class="brand-card"><img src="assets/brands/isover_logo_173x91.png" alt="Isover" width="173" height="91" loading="lazy"></div>
-      <div class="brand-card"><img src="assets/brands/rockwool_logo_173x91.png" alt="Rockwool" width="173" height="91" loading="lazy"></div>
-      <div class="brand-card"><img src="assets/brands/ytong_logo_173x91.png" alt="Ytong" width="173" height="91" loading="lazy"></div>
-      <div class="brand-card"><img src="assets/brands/velux_logo_173x91.png" alt="Velux" width="173" height="91" loading="lazy"></div>
-      <div class="brand-card"><img src="assets/brands/kebe_logo_173x91.png" alt="KEBE" width="173" height="91" loading="lazy"></div>
+    <div class="brands-marquee" role="group" aria-label="Марки">
+      <div class="brands-track">
+      <div class="brand-card"><img src="assets/brands/weber-logo-1.jpg" alt="Weber" width="173" height="91"></div>
+      <div class="brand-card"><img src="assets/brands/mapei_logo_173x91.jpg" alt="Mapei" width="900" height="550"></div>
+      <div class="brand-card"><img src="assets/brands/isover_logo_173x91.png" alt="Isover" width="173" height="91"></div>
+      <div class="brand-card"><img src="assets/brands/rockwool_logo_173x91.png" alt="Rockwool" width="173" height="91"></div>
+      <div class="brand-card"><img src="assets/brands/ytong_logo_173x91.png" alt="Ytong" width="173" height="91"></div>
+      <div class="brand-card"><img src="assets/brands/velux_logo_173x91.png" alt="Velux" width="173" height="91"></div>
+      <div class="brand-card"><img src="assets/brands/kebe_logo_173x91.png" alt="KEBE" width="173" height="91"></div>
       <div class="brand-card"><div class="brand-name">Semmelrock</div></div>
       <div class="brand-card"><div class="brand-name">Wienerberger</div></div>
       <div class="brand-card"><div class="brand-name">Bramac</div></div>
       <div class="brand-card"><div class="brand-name">Knauf</div></div>
       <div class="brand-card"><div class="brand-name">RÖFIX</div></div>
+      <div class="brand-card" aria-hidden="true"><img src="assets/brands/weber-logo-1.jpg" alt="" width="173" height="91"></div>
+      <div class="brand-card" aria-hidden="true"><img src="assets/brands/mapei_logo_173x91.jpg" alt="" width="900" height="550"></div>
+      <div class="brand-card" aria-hidden="true"><img src="assets/brands/isover_logo_173x91.png" alt="" width="173" height="91"></div>
+      <div class="brand-card" aria-hidden="true"><img src="assets/brands/rockwool_logo_173x91.png" alt="" width="173" height="91"></div>
+      <div class="brand-card" aria-hidden="true"><img src="assets/brands/ytong_logo_173x91.png" alt="" width="173" height="91"></div>
+      <div class="brand-card" aria-hidden="true"><img src="assets/brands/velux_logo_173x91.png" alt="" width="173" height="91"></div>
+      <div class="brand-card" aria-hidden="true"><img src="assets/brands/kebe_logo_173x91.png" alt="" width="173" height="91"></div>
+      <div class="brand-card" aria-hidden="true"><div class="brand-name">Semmelrock</div></div>
+      <div class="brand-card" aria-hidden="true"><div class="brand-name">Wienerberger</div></div>
+      <div class="brand-card" aria-hidden="true"><div class="brand-name">Bramac</div></div>
+      <div class="brand-card" aria-hidden="true"><div class="brand-name">Knauf</div></div>
+      <div class="brand-card" aria-hidden="true"><div class="brand-name">RÖFIX</div></div>
+      </div>
     </div>
   </div>
 </section>
