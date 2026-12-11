@@ -531,8 +531,10 @@ def footer_html(pre):
   <div class="footer-bottom"><div class="footer-copy">&copy; {datetime.date.today().year} БОССТОР ООД</div></div>
 </footer>"""
 
+OG_LOGO = (f'<meta property="og:image" content="{SITE}/assets/brand/og-image.png"/><meta property="og:image:type" content="image/png"/>'
+           '<meta property="og:image:width" content="1200"/><meta property="og:image:height" content="630"/><meta property="og:image:alt" content="BO\'store logo"/>')
 def head_html(title, desc, pre, canon, og_image=None, jsonld=None, extra_css=True):
-    ogi = f'<meta property="og:image" content="{SITE}/{og_image}"/>' if og_image else ""
+    ogi = (f'<meta property="og:image" content="{SITE}/{og_image}"/>' if og_image else OG_LOGO) + '<meta name="twitter:card" content="summary_large_image"/>'
     ld = f'<script type="application/ld+json">{jsonld}</script>' if jsonld else ""
     return f"""<!DOCTYPE html>
 <html lang="bg">
