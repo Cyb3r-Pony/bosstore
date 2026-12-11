@@ -11,8 +11,8 @@
   <meta property="og:title" content="Босстор – Строителни материали | Пловдив"/><meta property="og:description" content="Каталог на строителните материали на Босстор — блокове и тухли, изолации, мазилки, лепила, павета и още. Пловдив, два обекта."/><meta property="og:url" content="https://bosstore.bg/"/>
   <link rel="preload" href="assets/fonts/inter-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin/>
   <link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin/>
-  <link rel="stylesheet" href="assets/base.css?v=5a2a0def"/>
-  <script src="assets/site.js?v=a03fb7ab" defer></script>
+  <link rel="stylesheet" href="assets/base.css?v=be4ef069"/>
+  <script src="assets/site.js?v=8d6ad269" defer></script>
   <style>
 
     /* ── HERO ─────────────────────────────────────────────── */
@@ -29,6 +29,9 @@
       background-color: var(--dark);
     }
     @media (max-width: 960px) { .hero-img { background-image: linear-gradient(180deg, rgba(16,16,18,.6), rgba(16,16,18,.5)), url(assets/img/hero-sm.webp); } }
+    @keyframes rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+    .hero-eyebrow, .hero-title, .hero-desc, .hero-actions { animation: rise .7s cubic-bezier(.2,.7,.2,1) both; }
+    .hero-title { animation-delay: .08s; } .hero-desc { animation-delay: .18s; } .hero-actions { animation-delay: .28s; }
     .hero-body {
       flex: 1;
       position: relative; z-index: 2;
