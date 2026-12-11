@@ -12,7 +12,7 @@
   <link rel="preload" href="assets/fonts/inter-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin/>
   <link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin/>
   <link rel="stylesheet" href="assets/base.css?v=dad17c5c"/>
-  <script src="assets/site.js?v=728f056c" defer></script>
+  <script src="assets/site.js?v=edcce814" defer></script>
   <style>
 
     /* ── HERO ─────────────────────────────────────────────── */
@@ -23,12 +23,23 @@
       background: var(--dark);
       overflow: hidden;
     }
-    .hero-img {
-      position: absolute; inset: 0;
-      background: linear-gradient(180deg, rgba(16,16,18,.58), rgba(16,16,18,.42) 55%, rgba(16,16,18,.7)), url(assets/img/hero.webp) center bottom / cover no-repeat;
-      background-color: var(--dark);
+    .hero-img { position: absolute; inset: 0; background: var(--dark); overflow: hidden; }
+    .hero-img::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(16,16,18,.72), rgba(16,16,18,.62) 55%, rgba(16,16,18,.85)); }
+    .hero-slide { position: absolute; inset: 0; background: center / cover no-repeat; opacity: 0; transform: scale(1.07); transition: opacity 1.4s ease, transform 8s ease-out; }
+    .hero-slide.is-on { opacity: 1; transform: none; }
+    .hero-slide.s1 { background-image: url(assets/img/hero-1.webp); }
+    .hero-slide.ld.s2 { background-image: url(assets/img/hero-2.webp); }
+    .hero-slide.ld.s3 { background-image: url(assets/img/hero-3.webp); }
+    .hero-slide.ld.s4 { background-image: url(assets/img/hero-4.webp); }
+    .hero-slide.ld.s5 { background-image: url(assets/img/hero-5.webp); }
+    @media (max-width: 960px) {
+      .hero-slide.s1 { background-image: url(assets/img/hero-1-sm.webp); }
+      .hero-slide.ld.s2 { background-image: url(assets/img/hero-2-sm.webp); }
+      .hero-slide.ld.s3 { background-image: url(assets/img/hero-3-sm.webp); }
+      .hero-slide.ld.s4 { background-image: url(assets/img/hero-4-sm.webp); }
+      .hero-slide.ld.s5 { background-image: url(assets/img/hero-5-sm.webp); }
     }
-    @media (max-width: 960px) { .hero-img { background-image: linear-gradient(180deg, rgba(16,16,18,.6), rgba(16,16,18,.5)), url(assets/img/hero-sm.webp); } }
+    @media (prefers-reduced-motion: reduce) { .hero-slide { transition: none; transform: none; } }
     @keyframes rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
     .hero-eyebrow, .hero-title, .hero-desc, .hero-actions { animation: rise .7s cubic-bezier(.2,.7,.2,1) both; }
     .hero-title { animation-delay: .08s; } .hero-desc { animation-delay: .18s; } .hero-actions { animation-delay: .28s; }
@@ -43,7 +54,7 @@
     .hero-eyebrow {
       display: inline-block;
       font-size: .72rem; font-weight: 700; letter-spacing: .15em;
-      text-transform: uppercase; color: rgba(255,255,255,.45);
+      text-transform: uppercase; color: rgba(255,255,255,.78);
       margin-bottom: 22px;
     }
     .hero-title {
@@ -54,7 +65,7 @@
     .hero-title em { font-style: normal; color: #e8292f; }
     .hero-desc {
       font-size: clamp(.95rem, 1.5vw, 1.05rem);
-      color: rgba(255,255,255,.55);
+      color: rgba(255,255,255,.86);
       max-width: 560px; margin: 0 auto 36px; line-height: 1.75;
     }
     .hero-actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
@@ -323,7 +334,9 @@
 
 <!-- HERO -->
 <section id="hero">
-  <div class="hero-img"></div>
+  <div class="hero-img" aria-hidden="true">
+    <div class="hero-slide s1 ld is-on"></div><div class="hero-slide s2"></div><div class="hero-slide s3"></div><div class="hero-slide s4"></div><div class="hero-slide s5"></div>
+  </div>
   <div class="hero-body">
     <div class="hero-inner">
       <span class="hero-eyebrow">Строителни материали — Пловдив</span>

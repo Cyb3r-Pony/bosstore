@@ -59,4 +59,14 @@
  document.addEventListener('keydown',function(e){if(e.key==='Escape')setOpen(false);});
  document.addEventListener('click',function(e){if(nav.classList.contains('open')&&!nav.contains(e.target)&&!tg.contains(e.target))setOpen(false)});
  window.addEventListener('resize',function(){if(window.innerWidth>1200)setOpen(false);});
+ var hs=document.querySelectorAll('.hero-slide');
+ if(hs.length>1){var cur=0,tm=null,rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function show(n){hs[cur].classList.remove('is-on');cur=n%hs.length;hs[cur].classList.add('is-on')}
+  function next(){var n=(cur+1)%hs.length;hs[n].classList.add('ld');setTimeout(function(){show(n)},60)}
+  function start(){if(!tm&&!rm)tm=setInterval(next,6500)}
+  function stop(){clearInterval(tm);tm=null}
+  function init(){for(var i=1;i<hs.length;i++)hs[i].classList.add('ld');start()}
+  if(document.readyState==='complete')setTimeout(init,800);else window.addEventListener('load',function(){setTimeout(init,800)});
+  document.addEventListener('visibilitychange',function(){document.hidden?stop():start()});
+ }
 })();
