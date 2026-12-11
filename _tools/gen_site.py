@@ -47,13 +47,13 @@ img{max-width:100%;display:block;height:auto}
 .logo-tagline{font-size:.5rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--grey-mid);margin-top:3px}
 .menu-toggle{display:none;width:44px;height:44px;border:1px solid var(--border);border-radius:var(--radius);background:#fff;color:var(--dark);cursor:pointer;align-items:center;justify-content:center;margin-left:auto}
 .main-nav{display:flex;align-items:center;gap:0}
-@media(min-width:1201px){.main-nav{flex:1;justify-content:center;position:relative;padding-right:316px}.nav-call{position:absolute;right:0;margin-left:0}.nav-search{position:absolute;right:131px;top:50%;transform:translateY(-50%)}}
+@media(min-width:1201px){.main-nav{flex:1;justify-content:center;position:relative;padding-right:186px}.nav-call{position:absolute;right:0;margin-left:0}.nav-search{position:absolute;right:131px;z-index:2;top:50%;transform:translateY(-50%)}}
 @media(min-width:1201px) and (max-width:1279px){.nav-link{padding:8px 10px}}
 .nav-search{position:relative}
 .nav-search label{position:relative;display:block}
 .nav-search svg{position:absolute;left:11px;top:50%;transform:translateY(-50%);color:var(--grey-mid);pointer-events:none}
-.nav-search input{width:170px;height:38px;padding:0 12px 0 33px;border:1px solid var(--border);border-radius:var(--radius);background:var(--grey-light);font:500 .84rem 'Inter',Arial,sans-serif;color:var(--dark);transition:border-color var(--ease),background var(--ease),width var(--ease)}
-.nav-search input:focus{outline:none;border-color:var(--red);background:#fff;width:230px;box-shadow:0 0 0 3px rgba(200,24,30,.12)}
+.nav-search input{width:40px;height:38px;padding:0 12px 0 33px;cursor:pointer;border:1px solid var(--border);border-radius:var(--radius);background:var(--grey-light);font:500 .84rem 'Inter',Arial,sans-serif;color:var(--dark);transition:border-color var(--ease),background var(--ease),width var(--ease)}
+.nav-search input:focus,.nav-search input:not(:placeholder-shown){cursor:text;outline:none;border-color:var(--red);background:#fff;width:230px;box-shadow:0 0 0 3px rgba(200,24,30,.12)}
 .nav-search input::-webkit-search-cancel-button{cursor:pointer}
 .search-results{position:absolute;top:calc(100% + 8px);right:0;width:360px;max-width:92vw;background:#fff;border:1px solid var(--border);border-radius:var(--radius-lg);box-shadow:var(--shadow-md);overflow:hidden;z-index:700}
 .search-results[hidden]{display:none}
@@ -130,7 +130,7 @@ footer{background:var(--dark);color:rgba(255,255,255,.6)}
  .dropdown-mega a:hover{padding-left:0}
  .nav-call{margin:16px 0 0;justify-content:center;padding:13px 18px}
  .nav-search{order:-1;margin:10px 0 4px}
- .nav-search input,.nav-search input:focus{width:100%;height:44px;font-size:1rem}
+ .nav-search input,.nav-search input:focus,.nav-search input:not(:placeholder-shown){width:100%;height:44px;font-size:1rem;cursor:text}
  .search-results{position:static;width:100%;max-width:none;margin-top:6px;box-shadow:none}
 }
 @media(max-width:1024px){
@@ -253,7 +253,7 @@ SITE_JS = r"""(function(){
  var sf=document.querySelector('.nav-search');
  if(sf){var inp=sf.querySelector('input'),box=sf.querySelector('.search-results'),root=sf.getAttribute('data-root')||'',data=null,loading=false,sel=-1;
   function norm(s){return (s||'').toLowerCase()}
-  function load(cb){if(data)return cb();if(loading)return;loading=true;var x=new XMLHttpRequest();x.open('GET',root+'assets/search.json');x.onload=function(){try{data=JSON.parse(x.responseText)}catch(e){data=[]}cb()};x.onerror=function(){data=[];cb()};x.send()}
+  function load(cb){if(data)return cb();if(loading)return;loading=true;var s=document.createElement('script');s.src=root+'assets/search.js';s.onload=function(){data=window.BOSS_SEARCH||[];cb()};s.onerror=function(){data=[];cb()};document.head.appendChild(s)}
   function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
   function render(){var q=norm(inp.value).trim();sel=-1;if(q.length<2){box.hidden=true;box.innerHTML='';return}
    var tk=q.split(/\s+/),res=[];for(var i=0;i<data.length&&res.length<8;i++){var d=data[i],h=norm(d[0]+' '+d[1]+' '+d[2]);if(tk.every(function(w){return h.indexOf(w)>-1}))res.push(d)}
@@ -427,7 +427,7 @@ def nav_html(active, pre=""):
         half = (len(blocks) + 1) // 2
         cols = ['<div>' + "\n".join(blocks[:half]) + '</div>'] + (['<div>' + "\n".join(blocks[half:]) + '</div>'] if blocks[half:] else [])
         out.append(f'<div class="nav-item">{link}<div class="dropdown{" dropdown-mega" if len(cols) > 1 else ""}">{"".join(cols)}</div></div>')
-    out.append(f'<form class="nav-search" role="search" data-root="{pre}" onsubmit="return false"><label><span class="sr-only">Търсене на продукт</span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg><input type="search" placeholder="Търси продукт…" autocomplete="off" aria-label="Търсене на продукт"/></label><div class="search-results" hidden></div></form>')
+    out.append(f'<form class="nav-search" role="search" data-root="{pre}" onsubmit="return false"><label><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg><input type="search" placeholder=" " autocomplete="off" aria-label="Търсене на продукт"/></label><div class="search-results" hidden></div></form>')
     out.append(f'<a href="tel:+359884556690" class="nav-call">{PHONE}Обади се</a>')
     return "\n".join(out)
 
@@ -477,7 +477,7 @@ def footer_html(pre):
       </div>
     </div></div>
   </div>
-  <div class="footer-bottom"><div class="footer-copy">&copy; {datetime.date.today().year} БОССТОР ООД · ЕИК {COMPANY["eik"]} · ДДС № {COMPANY["vat"]} · {COMPANY["seat"]}</div></div>
+  <div class="footer-bottom"><div class="footer-copy">&copy; {datetime.date.today().year} БОССТОР ООД</div></div>
 </footer>"""
 
 def head_html(title, desc, pre, canon, og_image=None, jsonld=None, extra_css=True):
@@ -691,6 +691,13 @@ def build_legal():
     legal_page("poveritelnost.html", "Политика за поверителност", "Как БОССТОР ООД обработва лични данни — администратор, цели, срокове и права по GDPR.", privacy)
     legal_page("dostavka.html", "Доставка", "Доставка на строителни материали до обект в Пловдив и околността — БОССТОР ООД.", delivery)
 
+def sync_index_assets():
+    f = ROOT + "index.html"
+    s = open(f, encoding="utf-8").read()
+    n = re.sub(r"assets/base\.css\?v=[0-9a-f]+", f"assets/base.css?v={V_BASE}", s)
+    n = re.sub(r"assets/site\.js\?v=[0-9a-f]+", f"assets/site.js?v={V_JS}", n)
+    if n != s: open(f, "w", encoding="utf-8").write(n)
+
 def sync_index_footer():
     f = ROOT + "index.html"
     t = open(f, encoding="utf-8").read()
@@ -703,14 +710,14 @@ def main():
     open(ROOT + "assets/base.css", "w", encoding="utf-8").write(BASE_CSS.strip() + "\n")
     open(ROOT + "assets/catalog.css", "w", encoding="utf-8").write(CATALOG_CSS.strip() + "\n")
     open(ROOT + "assets/site.js", "w", encoding="utf-8").write(SITE_JS)
-    json.dump([[p["name"],p.get("mfr") or "",p.get("code") or "",p["_file"]] for p in P],open(ROOT+"assets/search.json","w",encoding="utf-8"),ensure_ascii=False,separators=(",",":"))
+    open(ROOT+"assets/search.js","w",encoding="utf-8").write("window.BOSS_SEARCH="+json.dumps([[p["name"],p.get("mfr") or "",(p.get("code") or "")+" "+" ".join(c for c in (p.get("bc") or [])[:-1]),p["_file"]] for p in P],ensure_ascii=False,separators=(",",":"))+";")
     prep_images(); prep_desc_images()
     counts = {k: build_catalog(k) for k in PAGES}
     for k, secs in tree.items():
         for g in secs.values():
             for items in g.values():
                 for p in items: build_product(p, items)
-    build_legal(); sync_index_nav(); sync_index_footer(); write_sitemap()
+    build_legal(); sync_index_nav(); sync_index_footer(); sync_index_assets(); write_sitemap()
     print("catalog pages:", counts); print("product pages:", len(P))
 
 if __name__ == "__main__":
