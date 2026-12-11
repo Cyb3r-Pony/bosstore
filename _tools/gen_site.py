@@ -276,7 +276,7 @@ SITE_JS = r"""(function(){
   function st(ts){if(!t0)t0=ts;var p=Math.min((ts-t0)/d,1),v=Math.round(n*(1-Math.pow(1-p,3)));e.textContent=v;if(p<1)requestAnimationFrame(st)}requestAnimationFrame(st)}
  if(cs.length){if('IntersectionObserver'in window){var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){run(x.target);io.unobserve(x.target)}})},{threshold:.4});cs.forEach(function(e){e.textContent='0';io.observe(e)})}else{cs.forEach(function(e){e.textContent=e.getAttribute('data-count')})}}
  var root_=document.documentElement,raf_;
- function sc(y){var from=window.pageYOffset,d=y-from;if(Math.abs(d)<2)return;
+ function sc(y){cancelAnimationFrame(raf_);var from=window.pageYOffset,d=y-from;if(Math.abs(d)<2)return;
   if(matchMedia('(prefers-reduced-motion:reduce)').matches){window.scrollTo(0,y);return}
   var dur=Math.min(900,Math.max(450,Math.abs(d)*.3)),t0=null;root_.style.scrollBehavior='auto';
   function off(){window.removeEventListener('wheel',stop);window.removeEventListener('touchstart',stop);root_.style.scrollBehavior=''}
@@ -287,7 +287,9 @@ SITE_JS = r"""(function(){
  var bt=document.getElementById('back-top'),hd=document.getElementById('header'),tk_=false;
  function onScroll(){tk_=false;var y=window.pageYOffset;if(bt)bt.classList.toggle('show',y>400);if(hd)hd.classList.toggle('scrolled',y>8)}
  window.addEventListener('scroll',function(){if(!tk_){tk_=true;requestAnimationFrame(onScroll)}},{passive:true});onScroll();
- if(bt)bt.addEventListener('click',function(){sc(0)});
+ if(bt){var tt=0;
+  bt.addEventListener('touchend',function(e){if(e.cancelable)e.preventDefault();tt=Date.now();sc(0)});
+  bt.addEventListener('click',function(){if(Date.now()-tt<700)return;sc(0)})}
  function normp(p){return p.replace(/index\.html$/,'')}
  document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');
   if(!a||e.defaultPrevented||e.metaKey||e.ctrlKey||e.shiftKey||e.button>0||a.target==='_blank'||a.hasAttribute('download'))return;
