@@ -457,6 +457,10 @@ def nav_html(active, pre=""):
         half = (len(blocks) + 1) // 2
         cols = ['<div>' + "\n".join(blocks[:half]) + '</div>'] + (['<div>' + "\n".join(blocks[half:]) + '</div>'] if blocks[half:] else [])
         out.append(f'<div class="nav-item">{link}<div class="dropdown{" dropdown-mega" if len(cols) > 1 else ""}">{"".join(cols)}</div></div>')
+    act = " active" if active == "Информация" else ""
+    cur = ' aria-current="page"' if active == "Информация" else ""
+    out.append(f'<div class="nav-item"><a href="{pre}index.html#locations" class="nav-link{act}"{cur}>Информация{CHEV}</a><div class="dropdown">'
+               f'<a href="{pre}index.html#locations">Обекти &amp; контакти</a><a href="{pre}dostavka.html">Доставка</a><a href="{pre}poveritelnost.html">Политика за поверителност</a></div></div>')
     out.append(f'<form class="nav-search" role="search" data-root="{pre}" onsubmit="return false"><label><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg><input type="search" placeholder=" " autocomplete="off" aria-label="Търсене на продукт"/></label><div class="search-results" hidden></div></form>')
     out.append(f'<a href="tel:+359884556690" class="nav-call">{PHONE}Обади се</a>')
     return "\n".join(out)
@@ -494,7 +498,7 @@ def footer_html(pre):
       <a href="{pre}grub-stroej.html">Груб строеж</a><a href="{pre}pokrivni.html">Покривни</a><a href="{pre}izolacii.html">Изолации</a>
       <a href="{pre}himiya.html">Строителна химия</a><a href="{pre}suho.html">Сухо строителство</a><a href="{pre}gradina.html">Градина</a></div></div>
     <div><div class="foot-heading">Информация</div><div class="foot-links one">
-      <a href="{pre}index.html">Начало</a><a href="{pre}index.html#locations">Обекти &amp; контакти</a><a href="{pre}dostavka.html">Доставка</a><a href="{pre}poveritelnost.html">Политика за поверителност</a></div></div>
+      <a href="{pre}index.html#locations">Обекти &amp; контакти</a><a href="{pre}dostavka.html">Доставка</a><a href="{pre}poveritelnost.html">Политика за поверителност</a></div></div>
     <div><div class="foot-heading">Контакти</div><div class="foot-contact">
       <div>
         <div class="foot-contact-row">{PHONE.replace('width="14" height="14"','width="13" height="13"')}<strong><a href="tel:+359884556690">+359 884 55 6690</a></strong></div>
@@ -687,7 +691,7 @@ def write_sitemap():
 LEGAL_DATE = "10.12.2026"
 def legal_page(fname, title, desc, body):
     c = COMPANY
-    page = (head_html(f"{title} | Босстор", desc, "", fname) + header_html("", "")
+    page = (head_html(f"{title} | Босстор", desc, "", fname) + header_html("Информация", "")
             + f'''<main id="main" class="legal"><nav class="legal-crumb" aria-label="Пътека"><a href="index.html">Начало</a> › {title}</nav>
 <h1>{title}</h1><div class="legal-date">Последна актуализация: {LEGAL_DATE}</div>{body}</main>\n'''
             + footer_html("") + "\n</body>\n</html>\n")
